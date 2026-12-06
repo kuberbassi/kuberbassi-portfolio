@@ -37,8 +37,39 @@ const LOGO_PATHS = [
 ] as const;
 
 const resolvedLogos = new Map<string, string | null>();
+const MERMAID_CDN_URLS = [
+  'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs',
+  'https://unpkg.com/mermaid@12/dist/mermaid.esm.min.mjs',
+] as const;
+
+interface MermaidRuntime {
+  initialize: (config: Record<string, unknown>) => void;
+  render: (id: string, definition: string) => Promise<{ svg: string }>;
+}
+
+let mermaidLoader: Promise<MermaidRuntime> | null = null;
 let mermaidInitialized = false;
 let mermaidSequence = 0;
+
+async function loadMermaid(): Promise<MermaidRuntime> {
+  if (!mermaidLoader) {
+    mermaidLoader = (async () => {
+      for (const url of MERMAID_CDN_URLS) {
+        try {
+          const mod = await import(/* @vite-ignore */ url) as { default?: MermaidRuntime };
+          if (mod?.default) return mod.default;
+        } catch {
+          /* try next CDN mirror */
+        }
+      }
+      throw new Error('Mermaid runtime unavailable');
+    })().catch((error) => {
+      mermaidLoader = null;
+      throw error;
+    });
+  }
+  return mermaidLoader;
+}
 
 function logoCandidates(repository: string | null, slug: string, link?: string) {
   const candidates = repository
@@ -165,7 +196,7 @@ export function ProjectPanel({ project, onClosed }: ProjectPanelProps) {
     let cancelled = false;
     (async () => {
       try {
-        const { default: mermaid } = await import('mermaid');
+        const mermaid = await loadMermaid();
         if (cancelled) return;
         if (!mermaidInitialized) {
           mermaid.initialize({
