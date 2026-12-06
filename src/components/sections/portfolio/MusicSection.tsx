@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { SiApplemusic, SiSpotify, SiYoutube, SiYoutubemusic } from 'react-icons/si';
 import { TbBrandAmazon } from 'react-icons/tb';
@@ -22,10 +23,38 @@ export function MusicSection({ activeIndex, leavingIndex, deckEnabled }: {
   deckEnabled: boolean;
 }) {
   const active = activeIndex === 4;
-  const present = !deckEnabled || active || leavingIndex === 4 || Math.abs(activeIndex - 4) <= 1;
+  const [mobileNear, setMobileNear] = useState(false);
+  const musicWrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (deckEnabled) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setMobileNear(true);
+      return;
+    }
+    const node = musicWrapRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setMobileNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: '550px 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [deckEnabled]);
+
+  const present = deckEnabled ? (active || leavingIndex === 4 || Math.abs(activeIndex - 4) <= 1) : mobileNear;
+
+  useEffect(() => {
+    if (!present) emitPortfolioEvent(portfolioEvents.cursorSuspend, false);
+    return () => emitPortfolioEvent(portfolioEvents.cursorSuspend, false);
+  }, [present]);
   return (
     <PortfolioSlide id="music" index={4} activeIndex={activeIndex} deckEnabled={deckEnabled}>
-      <div className="kb-music">
+      <div className="kb-music" ref={musicWrapRef}>
         <div className="kb-music-copy"><p className="kb-label">Music</p><h2>Making space<br />for <i>sound.</i></h2></div>
         <div className="kb-music-listen">
           <BlurText

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, House } from 'lucide-react';
 import BlurText from '../../BlurText';
 import SpecularButton from '../../SpecularButton';
@@ -19,10 +19,24 @@ export function HeroSection({ activeIndex, leavingIndex, deckEnabled }: {
   leavingIndex: number | null;
   deckEnabled: boolean;
 }) {
-  const present = activeIndex === 0 || leavingIndex === 0;
+  const [mobileVisible, setMobileVisible] = useState(true);
+  const heroWrapRef = useRef<HTMLDivElement>(null);
+  const present = deckEnabled ? (activeIndex === 0 || leavingIndex === 0) : mobileVisible;
   const [openTooltip, setOpenTooltip] = useState<OpenTooltip>(null);
   const locationRef = useRef<HTMLButtonElement>(null);
   const timeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (deckEnabled || typeof IntersectionObserver === 'undefined') return;
+    const node = heroWrapRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setMobileVisible(entry.isIntersecting),
+      { rootMargin: '400px 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [deckEnabled]);
 
   const handleLocationTap = useCallback(() => {
     setOpenTooltip((prev) => (prev === 'location' ? null : 'location'));
@@ -34,9 +48,13 @@ export function HeroSection({ activeIndex, leavingIndex, deckEnabled }: {
 
   const closeTooltip = useCallback(() => setOpenTooltip(null), []);
 
+  useEffect(() => {
+    if (activeIndex !== 0) setOpenTooltip(null);
+  }, [activeIndex]);
+
   return (
     <PortfolioSlide id="home" index={0} activeIndex={activeIndex} deckEnabled={deckEnabled}>
-      <div className="kb-hero">
+      <div className="kb-hero" ref={heroWrapRef}>
         {present && <LightRays className="kb-light" raysColor="#d5b27e" followMouse={deckEnabled} mouseInfluence={0.05} />}
         <div className="kb-art kb-art--faded">
           {present && (
@@ -49,8 +67,10 @@ export function HeroSection({ activeIndex, leavingIndex, deckEnabled }: {
           {/* Location — desktop shows full text; mobile tap reveals tooltip */}
           <button
             ref={locationRef}
+            type="button"
             className="kb-location kb-meta-tap"
             aria-label="Show location"
+            aria-expanded={openTooltip === 'location'}
             onClick={handleLocationTap}
           >
             <House aria-hidden="true" size={15} strokeWidth={1.7} />
@@ -60,8 +80,10 @@ export function HeroSection({ activeIndex, leavingIndex, deckEnabled }: {
           {/* Timezone — desktop shows full text; mobile tap reveals tooltip */}
           <button
             ref={timeRef}
+            type="button"
             className="kb-meta-tap"
             aria-label="Show timezone"
+            aria-expanded={openTooltip === 'time'}
             onClick={handleTimeTap}
           >
             <TimeOfDayIcon />
@@ -91,7 +113,7 @@ export function HeroSection({ activeIndex, leavingIndex, deckEnabled }: {
             <SpecularButton
               className="kb-circle" size="sm" radius={999} tint="#080807" tintOpacity={0.5}
               lineColor="#d5b27e" baseColor="#493c2b" intensity={1.1} shineSize={18} shineFade={38}
-              ariaLabel="Explore selected work" onClick={() => emitPortfolioEvent(portfolioEvents.navigate, 1)}
+              ariaLabel="Continue to About" onClick={() => emitPortfolioEvent(portfolioEvents.navigate, 1)}
             >
               <ArrowDownRight />
             </SpecularButton>

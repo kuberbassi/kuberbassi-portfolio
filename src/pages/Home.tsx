@@ -25,43 +25,54 @@ export default function Home() {
     activeIndex,
     leavingIndex,
     deckEnabled,
-    goToSection,
+    navigateToSection,
     deckRootRef,
     deckSliderRef,
   } = useSectionDeck(sections);
   const [workMounted, setWorkMounted] = useState(false);
-  const { projects, loading, error } = useGitHubProjects(workMounted);
+  const { projects, loading, error, retry } = useGitHubProjects(workMounted);
 
   useEffect(() => {
+    if (workMounted) return;
+
     if (activeIndex === 3) {
+      setWorkMounted(true);
+      return;
+    }
+
+    if (deckEnabled && activeIndex === 2) {
       const idleWindow = window as Window & {
         requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
         cancelIdleCallback?: (handle: number) => void;
       };
-      let timer = 0;
-      let idleHandle: number | null = null;
-      const mountWork = () => {
-        timer = window.setTimeout(() => {
-          if (idleWindow.requestIdleCallback) {
-            idleHandle = idleWindow.requestIdleCallback(() => setWorkMounted(true), { timeout: 900 });
-          } else {
-            setWorkMounted(true);
-          }
-        }, 360);
-      };
-      mountWork();
-      return () => {
-        clearTimeout(timer);
-        if (idleHandle !== null) idleWindow.cancelIdleCallback?.(idleHandle);
-      };
+      if (idleWindow.requestIdleCallback) {
+        const handle = idleWindow.requestIdleCallback(() => setWorkMounted(true), { timeout: 900 });
+        return () => idleWindow.cancelIdleCallback?.(handle);
+      }
+      const timer = window.setTimeout(() => setWorkMounted(true), 450);
+      return () => window.clearTimeout(timer);
     }
-    // Keep repository data, image decoding, and the gallery out of the initial section transitions.
-  }, [activeIndex]);
+
+    if (!deckEnabled && typeof IntersectionObserver !== 'undefined') {
+      const workEl = document.getElementById('work');
+      if (!workEl) return;
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          setWorkMounted(true);
+          observer.disconnect();
+        },
+        { rootMargin: '500px 0px' },
+      );
+      observer.observe(workEl);
+      return () => observer.disconnect();
+    }
+  }, [activeIndex, deckEnabled, workMounted]);
 
   return (
     <div className="blago-deck-container" ref={deckRootRef}>
       <div className="portfolio-load-curtain" aria-hidden="true" />
-      <SectionIndicator sections={sections} activeIndex={activeIndex} onSelectSection={goToSection} />
+      <SectionIndicator sections={sections} activeIndex={activeIndex} onSelectSection={navigateToSection} />
       <div className="blago-deck-slider" ref={deckSliderRef}>
         <HeroSection activeIndex={activeIndex} leavingIndex={leavingIndex} deckEnabled={deckEnabled} />
         <AboutSection activeIndex={activeIndex} leavingIndex={leavingIndex} deckEnabled={deckEnabled} />
@@ -73,6 +84,7 @@ export default function Home() {
           projects={projects}
           loading={loading}
           error={error}
+          onRetry={retry}
         />
         <MusicSection activeIndex={activeIndex} leavingIndex={leavingIndex} deckEnabled={deckEnabled} />
         <ContactSection activeIndex={activeIndex} deckEnabled={deckEnabled} />

@@ -47,13 +47,31 @@ const BlurText = ({
       return () => cancelAnimationFrame(frame);
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
+    let revealed = false;
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
       setInView(true);
       observer.disconnect();
+      classObserver?.disconnect();
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) reveal();
     }, { threshold, rootMargin });
     observer.observe(element);
-    return () => observer.disconnect();
+
+    const classObserver = activeSlide && typeof MutationObserver !== 'undefined'
+      ? new MutationObserver(() => {
+          if (activeSlide.classList.contains('is-active')) reveal();
+        })
+      : null;
+    if (activeSlide) classObserver?.observe(activeSlide, { attributes: true, attributeFilter: ['class'] });
+
+    return () => {
+      observer.disconnect();
+      classObserver?.disconnect();
+    };
   }, [rootMargin, threshold]);
 
   const fallbackY = direction === 'top' ? -16 : 16;

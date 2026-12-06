@@ -1,3 +1,8 @@
+#work .kb-section {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
 #work .project-orbit {
   position: relative;
   width: 100%;

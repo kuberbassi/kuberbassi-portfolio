@@ -1487,8 +1487,8 @@ button::before,
 }
 
 /* Shared gold boundary language for native controls across the site. */
-button:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap),
-[role='button']:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap) {
+button:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap):not(.carousel-dot):not(.carousel-arrow):not(.project-panel__close):not(.repo-gallery-retry),
+[role='button']:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap):not(.repo-gallery-card__media) {
   outline: 1px solid color-mix(in srgb, var(--color-accent) 48%, transparent);
   outline-offset: -1px;
   box-shadow:
@@ -1501,10 +1501,10 @@ button:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap),
   transition-timing-function: var(--ease-out);
 }
 
-button:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap):hover,
-button:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap):focus-visible,
-[role='button']:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap):hover,
-[role='button']:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap):focus-visible {
+button:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap):not(.carousel-dot):not(.carousel-arrow):not(.project-panel__close):hover,
+button:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap):not(.carousel-dot):not(.carousel-arrow):not(.project-panel__close):focus-visible,
+[role='button']:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap):not(.repo-gallery-card__media):hover,
+[role='button']:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap):not(.repo-gallery-card__media):focus-visible {
   outline-color: color-mix(in srgb, var(--color-accent) 88%, transparent);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.075),

@@ -1,22 +1,36 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { IconType } from 'react-icons';
 import {
+  SiAndroid,
   SiCss,
   SiDiscord,
   SiDocker,
   SiExpress,
+  SiFfmpeg,
   SiFirebase,
   SiFramer,
   SiGodaddy,
+  SiGooglechrome,
   SiGooglesearchconsole,
+  SiGradle,
   SiHtml5,
+  SiJetpackcompose,
+  SiKotlin,
   SiMysql,
   SiNeon,
+  SiNextdotjs,
   SiNotion,
   SiObsidian,
   SiPrisma,
   SiReplit,
+  SiRust,
+  SiShadcnui,
+  SiSqlite,
   SiStackoverflow,
+  SiTauri,
+  SiVitest,
+  SiWebassembly,
+  SiWebrtc,
 } from 'react-icons/si';
 import {
   TbApi,
@@ -38,38 +52,52 @@ interface Technology {
 }
 
 const rows: readonly Technology[][] = [
-  // Languages and frontend
+  // Languages, frontend, and native apps
   [
     { label: 'HTML5', icon: SiHtml5, color: '#E34F26', href: 'https://developer.mozilla.org/docs/Web/HTML' },
     { label: 'CSS3', icon: SiCss, color: '#663399', href: 'https://developer.mozilla.org/docs/Web/CSS' },
     { label: 'TypeScript', logo: 'typescript', href: 'https://www.typescriptlang.org/docs/' },
     { label: 'JavaScript', logo: 'javascript', href: 'https://developer.mozilla.org/docs/Web/JavaScript' },
     { label: 'Python', logo: 'python', href: 'https://docs.python.org/3/' },
+    { label: 'Rust', icon: SiRust, color: '#E57324', href: 'https://doc.rust-lang.org/' },
+    { label: 'Kotlin', icon: SiKotlin, color: '#7F52FF', href: 'https://kotlinlang.org/docs/home.html' },
     { label: 'C', logo: 'c', href: 'https://en.cppreference.com/w/c' },
     { label: 'C++', logo: 'cplusplus', href: 'https://en.cppreference.com/w/cpp' },
     { label: 'React', logo: 'react', href: 'https://react.dev/' },
+    { label: 'Next.js', icon: SiNextdotjs, color: '#EDEDED', tone: 'light', href: 'https://nextjs.org/docs' },
     { label: 'Vite', logo: 'vite', href: 'https://vite.dev/guide/' },
+    { label: 'Tauri', icon: SiTauri, color: '#24C8DB', href: 'https://v2.tauri.app/start/' },
+    { label: 'Android', icon: SiAndroid, color: '#3DDC84', href: 'https://developer.android.com/docs' },
+    { label: 'Jetpack Compose', icon: SiJetpackcompose, color: '#4285F4', href: 'https://developer.android.com/compose' },
+    { label: 'WebAssembly', icon: SiWebassembly, color: '#654FF0', href: 'https://webassembly.org/docs/' },
     { label: 'Tailwind CSS', logo: 'tailwind', href: 'https://tailwindcss.com/docs' },
+    { label: 'shadcn/ui', icon: SiShadcnui, color: '#EDEDED', tone: 'light', href: 'https://ui.shadcn.com/docs' },
     { label: 'GSAP', logo: 'gsap', href: 'https://gsap.com/docs/v3/' },
     { label: 'Three.js', logo: 'threejs', href: 'https://threejs.org/docs/', tone: 'light' },
     { label: 'Framer Motion', icon: SiFramer, color: '#EDEDED', href: 'https://motion.dev/docs/react' },
     { label: 'Lenis', icon: TbRipple, color: '#D5B27E', href: 'https://lenis.darkroom.engineering/' },
   ],
-  // Backend, data, and infrastructure
+  // Backend, systems, data, and infrastructure
   [
     { label: 'Node.js', logo: 'nodejs', href: 'https://nodejs.org/docs/latest/api/' },
     { label: 'Express.js', icon: SiExpress, color: '#EDEDED', href: 'https://expressjs.com/' },
     { label: 'Flask', logo: 'flask', href: 'https://flask.palletsprojects.com/', tone: 'light' },
     { label: 'FastAPI', logo: 'fastapi', href: 'https://fastapi.tiangolo.com/' },
     { label: 'REST APIs', icon: TbApi, color: '#D5B27E', href: 'https://developer.mozilla.org/docs/Glossary/REST' },
+    { label: 'WebRTC', icon: SiWebrtc, color: '#F5B841', href: 'https://webrtc.org/getting-started/overview' },
+    { label: 'FFmpeg', icon: SiFfmpeg, color: '#4CAF50', href: 'https://ffmpeg.org/documentation.html' },
     { label: 'Supabase', logo: 'supabase', href: 'https://supabase.com/docs' },
     { label: 'PostgreSQL', logo: 'postgresql', href: 'https://www.postgresql.org/docs/' },
+    { label: 'SQLite', icon: SiSqlite, color: '#44A8D6', href: 'https://www.sqlite.org/docs.html' },
     { label: 'MySQL', icon: SiMysql, color: '#4479A1', href: 'https://dev.mysql.com/doc/' },
     { label: 'MongoDB', logo: 'mongodb', href: 'https://www.mongodb.com/docs/' },
     { label: 'Neon DB', icon: SiNeon, color: '#00E699', href: 'https://neon.com/docs' },
     { label: 'Prisma', icon: SiPrisma, color: '#EDEDED', href: 'https://www.prisma.io/docs' },
     { label: 'Firebase', icon: SiFirebase, color: '#FFCA28', href: 'https://firebase.google.com/docs' },
     { label: 'Docker', icon: SiDocker, color: '#2496ED', href: 'https://docs.docker.com/' },
+    { label: 'Gradle', icon: SiGradle, color: '#48B9C7', href: 'https://docs.gradle.org/' },
+    { label: 'Vitest', icon: SiVitest, color: '#84CC16', href: 'https://vitest.dev/guide/' },
+    { label: 'Chrome Extensions', icon: SiGooglechrome, color: '#4285F4', href: 'https://developer.chrome.com/docs/extensions' },
     { label: 'Git', logo: 'git', href: 'https://git-scm.com/doc' },
     { label: 'GitHub', logo: 'github', href: 'https://docs.github.com/', tone: 'light' },
     { label: 'Linux', logo: 'linux', href: 'https://www.kernel.org/doc/html/latest/' },
@@ -100,16 +128,37 @@ const rows: readonly Technology[][] = [
   ],
 ];
 
-const rowDurations = ['48s', '52s', '44s'] as const;
+const rowDurations = ['62s', '66s', '48s'] as const;
+
+function TechLogoImage({ src, tone }: { src: string; tone?: 'light' }) {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src]);
+
+  return (
+    <img
+      ref={imgRef}
+      className={loaded ? 'is-loaded' : undefined}
+      src={src}
+      alt=""
+      decoding="async"
+      data-tone={tone}
+      onLoad={() => setLoaded(true)}
+    />
+  );
+}
 
 function LogoSequence({
   technologies,
   duplicate = false,
-  shouldLoad = false,
 }: {
   technologies: readonly Technology[];
   duplicate?: boolean;
-  shouldLoad?: boolean;
 }) {
   return (
     <div className="tech-wall__sequence" aria-hidden={duplicate || undefined}>
@@ -126,13 +175,7 @@ function LogoSequence({
           {Icon ? (
             <Icon aria-hidden="true" data-tone={tone} style={{ color }} />
           ) : (
-            <img
-              src={shouldLoad ? (src ?? `/brands/wall/${logo}.svg`) : undefined}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              data-tone={tone}
-            />
+            <TechLogoImage src={src ?? `/brands/wall/${logo}.svg`} tone={tone} />
           )}
           <span role="tooltip">{label}</span>
         </a>
@@ -142,33 +185,6 @@ function LogoSequence({
 }
 
 export function SkillObservatory({ active = true }: { active?: boolean }) {
-  const [loadedRowCount, setLoadedRowCount] = useState(0);
-  const loadedRowCountRef = useRef(0);
-
-  useEffect(() => {
-    if (!active || loadedRowCountRef.current >= rows.length) return;
-    let frame = 0;
-    let timer = 0;
-    let nextRowCount = Math.max(1, loadedRowCountRef.current);
-    const loadNextRow = () => {
-      nextRowCount += 1;
-      loadedRowCountRef.current = nextRowCount;
-      setLoadedRowCount(nextRowCount);
-      if (nextRowCount < rows.length) timer = window.setTimeout(loadNextRow, 180);
-    };
-    frame = window.requestAnimationFrame(() => {
-      if (loadedRowCountRef.current === 0) {
-        loadedRowCountRef.current = 1;
-        setLoadedRowCount(1);
-      }
-      timer = window.setTimeout(loadNextRow, 180);
-    });
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.clearTimeout(timer);
-    };
-  }, [active]);
-
   return (
     <div
       className={`tech-wall${active ? ' is-active' : ''}`}
@@ -182,8 +198,8 @@ export function SkillObservatory({ active = true }: { active?: boolean }) {
           style={{ '--wall-duration': rowDurations[index] } as CSSProperties}
         >
           <div className="tech-wall__track">
-          <LogoSequence technologies={technologies} shouldLoad={loadedRowCount > index} />
-          <LogoSequence technologies={technologies} duplicate shouldLoad={loadedRowCount > index} />
+            <LogoSequence technologies={technologies} />
+            <LogoSequence technologies={technologies} duplicate />
           </div>
         </div>
       ))}

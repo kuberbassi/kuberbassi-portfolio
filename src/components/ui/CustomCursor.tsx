@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { listenForPortfolioEvent, portfolioEvents } from '../../utils/portfolioEvents';
 
 type CursorMode = 'idle' | 'interactive' | 'label';
@@ -89,9 +90,10 @@ export function CustomCursor() {
     };
   }, []);
 
-  return (
+  return createPortal(
     <div ref={cursorRef} className="custom-cursor" data-mode={mode} aria-hidden="true">
       {label && <span>{label}</span>}
-    </div>
+    </div>,
+    document.body,
   );
 }

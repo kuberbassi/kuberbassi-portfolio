@@ -15,13 +15,14 @@ const organizations = [
   { name: 'VanguardLogic', handle: 'VanguardLogic', href: 'https://github.com/VanguardLogic' },
 ] as const;
 
-export function WorkSection({ activeIndex, deckEnabled, mounted, projects, loading, error }: {
+export function WorkSection({ activeIndex, deckEnabled, mounted, projects, loading, error, onRetry }: {
   activeIndex: number;
   deckEnabled: boolean;
   mounted: boolean;
   projects: Project[];
   loading: boolean;
   error: string | null;
+  onRetry?: () => void;
 }) {
   return (
     <PortfolioSlide id="work" index={3} activeIndex={activeIndex} deckEnabled={deckEnabled}>
@@ -56,7 +57,7 @@ export function WorkSection({ activeIndex, deckEnabled, mounted, projects, loadi
         <div className="project-orbit">
           {mounted && (
             <Suspense fallback={<div className="repo-gallery-shell repo-gallery-shell--loading" aria-hidden="true" />}>
-              <RepositoryGallery projects={projects} loading={loading} error={error} />
+              <RepositoryGallery projects={projects} loading={loading} error={error} onRetry={onRetry} />
             </Suspense>
           )}
         </div>

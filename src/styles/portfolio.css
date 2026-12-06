@@ -338,11 +338,7 @@
 .kb-logo-placeholder {
   width: 100%;
   height: 100%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(213, 178, 126, 0.05),
-    transparent 68%
-  );
+  background: transparent;
 }
 
 .kb-hero-copy {
@@ -462,6 +458,7 @@
   font-size: clamp(2.6rem, 4.8vw, 5.2rem);
   font-weight: 500;
   letter-spacing: -0.055em;
+  word-spacing: 0.04em;
   line-height: 0.98;
   color: #f0eee9;
   margin: 18px 0 24px;
@@ -1145,7 +1142,7 @@
     top: 90px;
     font-size: 10px;
   }
-  .kb-meta span:nth-child(2) {
+  .kb-meta > span:nth-child(2) {
     display: none;
   }
   .kb-hero h1 {
@@ -2374,10 +2371,36 @@
   }
 }
 
-@media (max-height: 720px) and (min-width: 769px) {
+@media (max-height: 760px) and (min-width: 901px) {
   #home .kb-hero {
-    padding-top: 88px;
-    padding-bottom: 56px;
+    padding-top: clamp(76px, 10dvh, 92px);
+    padding-bottom: clamp(54px, 7.5dvh, 68px);
+    gap: clamp(20px, 3vw, 44px);
+  }
+
+  #home .kb-hero h1 {
+    font-size: clamp(2rem, 3.8vw, 3.6rem);
+    margin: 0 0 12px;
+  }
+
+  #home .kb-hero-copy > p:last-of-type {
+    font-size: 14.5px;
+    line-height: 1.48;
+  }
+
+  #home .kb-circle {
+    margin-top: 16px;
+    width: 42px;
+    height: 42px;
+  }
+
+  #home .kb-art {
+    height: min(54dvh, 400px);
+  }
+
+  #home .kb-meta {
+    top: auto;
+    bottom: 14px;
   }
 }
 
@@ -2482,7 +2505,7 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto;
   align-content: center;
-  gap: clamp(24px, 3.8dvh, 40px);
+  gap: clamp(28px, 4.8dvh, 52px);
   padding: var(--deck-top-inset) clamp(28px, 5vw, 78px) var(--deck-bottom-inset);
 }
 
@@ -2504,7 +2527,8 @@
   margin-inline: auto;
   font-size: clamp(2.2rem, 4.5vw, 4.5rem);
   line-height: 0.98;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.045em;
+  word-spacing: 0.08em;
   text-align: center;
   text-wrap: balance;
 }

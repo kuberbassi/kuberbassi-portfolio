@@ -75,8 +75,10 @@ export function LogoThreeScene() {
     let destroyed = false;
     let cleanupFn: (() => void) | null = null;
 
-    const timer = window.setTimeout(() => {
+    const timer = window.requestAnimationFrame(() => {
       if (destroyed || !container) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       // ── 1. Setup Scene & Renderer ─────────────────────────────────────────────
       const scene = new THREE.Scene();
@@ -172,6 +174,8 @@ export function LogoThreeScene() {
         origY: number;
         baseScaleX: number;
         baseScaleY: number;
+        introDelay: number;
+        startShiftY: number;
         currentShiftY: number;
         currentScaleX: number;
         currentScaleY: number;
@@ -211,12 +215,25 @@ export function LogoThreeScene() {
         const sx = groupConfig.scaleX * organicWidthMult;
         const sy = groupConfig.scaleY * (0.85 + (point.z / 3) * 0.35);
 
-        dummy.scale.set(sx, sy, 1);
+        // Harmonic acoustic-to-architectural sweep across the monogram
+        const nx = logoW > 0 ? (ox / (logoW / 2)) * 0.5 + 0.5 : 0.5;
+        const ny = logoH > 0 ? (oy / (logoH / 2)) * 0.5 + 0.5 : 0.5;
+        const grain = ((Math.sin(point.x * 19.7 + point.y * 31.3) * 0.5) + 0.5) * 0.08;
+        const introDelay = Math.max(0, Math.min(0.42, nx * 0.28 + (1 - ny) * 0.06 + grain));
+
+        // Direction for up/down shift on hover & entrance lock-in
+        const upDownDirection = (i % 2 === 0 ? 1 : -1) * (0.8 + ((i * 7) % 5) * 0.2);
+        const startShiftY = prefersReducedMotion
+          ? 0
+          : Math.sin(nx * Math.PI * 1.6) * 2.4 + upDownDirection * 1.9;
+        const startScaleX = prefersReducedMotion ? sx : sx * 0.65;
+        const startScaleY = prefersReducedMotion ? sy : sy * 0.24;
+
+        dummy.position.set(ox, oy + startShiftY, 0);
+        dummy.rotation.set(0, 0, 0);
+        dummy.scale.set(startScaleX, startScaleY, 1);
         dummy.updateMatrix();
         mesh.setMatrixAt(i, dummy.matrix);
-
-        // Direction for up/down shift on hover (alternating & varied based on index)
-        const upDownDirection = (i % 2 === 0 ? 1 : -1) * (0.8 + ((i * 7) % 5) * 0.2);
 
         return {
           point,
@@ -224,9 +241,11 @@ export function LogoThreeScene() {
           origY: oy,
           baseScaleX: sx,
           baseScaleY: sy,
-          currentShiftY: 0,
-          currentScaleX: sx,
-          currentScaleY: sy,
+          introDelay,
+          startShiftY,
+          currentShiftY: startShiftY,
+          currentScaleX: startScaleX,
+          currentScaleY: startScaleY,
           upDownDirection,
         };
       });
@@ -241,11 +260,16 @@ export function LogoThreeScene() {
     const raycaster = new THREE.Raycaster();
     const mouseNdc = new THREE.Vector2(9999, 9999);
     const planeZ0 = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
-    let lastInteraction = 0;
+    const intersect = new THREE.Vector3();
+    let pointerDirty = false;
+    let pointerActive = false;
     let animId = 0;
+    let introStartMs: number | null = null;
+    let introComplete = prefersReducedMotion;
+    const INTRO_BAR_DURATION = 0.56;
+    const INTRO_TOTAL_DURATION = 1.02;
 
     const startAnimation = () => {
-      lastInteraction = performance.now();
       if (!animId && !document.hidden) {
         animId = requestAnimationFrame(animate);
       }
@@ -253,21 +277,20 @@ export function LogoThreeScene() {
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = container.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
 
       mouseNdc.x = (x / rect.width) * 2 - 1;
       mouseNdc.y = -(y / rect.height) * 2 + 1;
-
-      raycaster.setFromCamera(mouseNdc, camera);
-      const intersect = new THREE.Vector3();
-      if (raycaster.ray.intersectPlane(planeZ0, intersect)) {
-        mouse2D.copy(intersect);
-      }
+      pointerActive = true;
+      pointerDirty = true;
       startAnimation();
     };
 
     const handleMouseLeave = () => {
+      pointerActive = false;
+      pointerDirty = false;
       mouse2D.set(9999, 9999, 0);
       startAnimation();
     };
@@ -280,39 +303,96 @@ export function LogoThreeScene() {
 
     const hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
     if (hoverQuery.matches) {
-      container.addEventListener('mousemove', handleMouseMove);
+      container.addEventListener('mousemove', handleMouseMove, { passive: true });
       container.addEventListener('mouseleave', handleMouseLeave);
     }
 
-    // ── 6. Resize Listener ───────────────────────────────────────────────────
+    // ── 6. Resize & Visibility Listeners ─────────────────────────────────────
     const handleResize = () => {
       if (!container) return;
-      w = container.clientWidth;
-      h = container.clientHeight;
+      const nextW = container.clientWidth;
+      const nextH = container.clientHeight;
+      if (!nextW || !nextH) return;
+      w = nextW;
+      h = nextH;
       renderer.setSize(w, h);
       updateCameraFit();
       renderer.render(scene, camera);
     };
 
-    window.addEventListener('resize', handleResize);
+    const handleVisibilityChange = () => {
+      if (document.hidden && animId) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      } else if (!document.hidden && !introComplete) {
+        startAnimation();
+      }
+    };
 
-    // ── 7. Render Loop: Still in Normal State, Up/Down Displacement ONLY on Hover ─
-    function animate() {
+    const resizeObserver = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(handleResize)
+      : null;
+    resizeObserver?.observe(container);
+    window.addEventListener('resize', handleResize);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    // ── 7. Render Loop: Engraving Intro Assembly + Up/Down Displacement Hover ─
+    function animate(now: number) {
       animId = 0;
       if (document.hidden) return;
 
-      // Normal state is completely still; lines ONLY react when hovered by mouse
+      if (introStartMs === null) introStartMs = now;
+      const introElapsed = prefersReducedMotion ? INTRO_TOTAL_DURATION : (now - introStartMs) / 1000;
+      if (!introComplete && introElapsed >= INTRO_TOTAL_DURATION) {
+        introComplete = true;
+      }
+
+      if (pointerDirty && pointerActive) {
+        pointerDirty = false;
+        raycaster.setFromCamera(mouseNdc, camera);
+        if (raycaster.ray.intersectPlane(planeZ0, intersect)) {
+          mouse2D.copy(intersect);
+        }
+      }
+
+      let anyMoving = !introComplete;
+      let anyMatrixChanged = false;
+
       instancedMeshes.forEach(({ mesh, items }) => {
         let needsUpdate = false;
 
         items.forEach((item, i) => {
-          const dx = item.origX - mouse2D.x;
-          const dy = item.origY - mouse2D.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
           let targetShiftY = 0;
           let targetScaleX = item.baseScaleX;
           let targetScaleY = item.baseScaleY;
+
+          if (!introComplete) {
+            const raw = Math.max(0, Math.min(1, (introElapsed - item.introDelay) / INTRO_BAR_DURATION));
+            const eased = 1 - Math.pow(1 - raw, 4);
+            if (raw < 1) {
+              targetShiftY = (1 - eased) * item.startShiftY;
+              targetScaleX = item.baseScaleX * (0.65 + 0.35 * eased);
+              targetScaleY = item.baseScaleY * (0.24 + 0.76 * eased);
+
+              item.currentShiftY = targetShiftY;
+              item.currentScaleX = targetScaleX;
+              item.currentScaleY = targetScaleY;
+
+              dummy.position.set(item.origX, item.origY + item.currentShiftY, 0);
+              dummy.rotation.set(0, 0, 0);
+              dummy.scale.set(item.currentScaleX, item.currentScaleY, 1);
+              dummy.updateMatrix();
+              mesh.setMatrixAt(i, dummy.matrix);
+              needsUpdate = true;
+              anyMatrixChanged = true;
+              anyMoving = true;
+              return;
+            }
+          }
+
+          const dx = item.origX - mouse2D.x;
+          const dy = item.origY - mouse2D.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < HOVER_RADIUS) {
             const factor = Math.pow(1 - dist / HOVER_RADIUS, 2);
@@ -335,10 +415,23 @@ export function LogoThreeScene() {
             targetScaleY = item.baseScaleY + factor * scaleYBoost;
           }
 
-          // Smooth spring lerp for vertical up/down movement
-          item.currentShiftY += (targetShiftY - item.currentShiftY) * 0.14;
-          item.currentScaleX += (targetScaleX - item.currentScaleX) * 0.14;
-          item.currentScaleY += (targetScaleY - item.currentScaleY) * 0.14;
+          const dShift = targetShiftY - item.currentShiftY;
+          const dScaleX = targetScaleX - item.currentScaleX;
+          const dScaleY = targetScaleY - item.currentScaleY;
+          if (Math.abs(dShift) <= 0.0015 && Math.abs(dScaleX) <= 0.0015 && Math.abs(dScaleY) <= 0.0015) {
+            if (item.currentShiftY === targetShiftY && item.currentScaleX === targetScaleX && item.currentScaleY === targetScaleY) {
+              return;
+            }
+            item.currentShiftY = targetShiftY;
+            item.currentScaleX = targetScaleX;
+            item.currentScaleY = targetScaleY;
+          } else {
+            // Smooth spring lerp for vertical up/down movement
+            item.currentShiftY += dShift * 0.14;
+            item.currentScaleX += dScaleX * 0.14;
+            item.currentScaleY += dScaleY * 0.14;
+            anyMoving = true;
+          }
 
           dummy.position.set(item.origX, item.origY + item.currentShiftY, 0);
           dummy.rotation.set(0, 0, 0);
@@ -347,6 +440,7 @@ export function LogoThreeScene() {
 
           mesh.setMatrixAt(i, dummy.matrix);
           needsUpdate = true;
+          anyMatrixChanged = true;
         });
 
         if (needsUpdate) {
@@ -354,13 +448,18 @@ export function LogoThreeScene() {
         }
       });
 
-      renderer.render(scene, camera);
-      if (performance.now() - lastInteraction <= 900) {
+      if (anyMatrixChanged) {
+        renderer.render(scene, camera);
+      }
+      if (anyMoving || pointerDirty) {
         animId = requestAnimationFrame(animate);
       }
     }
 
     renderer.render(scene, camera);
+    if (!prefersReducedMotion) {
+      startAnimation();
+    }
 
       cleanupFn = () => {
         if (animId) cancelAnimationFrame(animId);
@@ -369,7 +468,9 @@ export function LogoThreeScene() {
           container.removeEventListener('mouseleave', handleMouseLeave);
         }
         container.removeEventListener('pointerdown', handleTouchPointerDown);
+        resizeObserver?.disconnect();
         window.removeEventListener('resize', handleResize);
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
 
         lineQuadGeo.dispose();
         Object.values(groupTextures).forEach((t) => t.dispose());
@@ -388,11 +489,11 @@ export function LogoThreeScene() {
           container.removeChild(renderer.domElement);
         }
       };
-    }, 16);
+    });
 
     return () => {
       destroyed = true;
-      window.clearTimeout(timer);
+      window.cancelAnimationFrame(timer);
       cleanupFn?.();
     };
   }, []);

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
-import { afterEach, describe, expect, it } from 'vitest';
+import React from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import axe from 'axe-core';
 import { Navbar } from '../../layout/Navbar';
@@ -50,5 +51,49 @@ describe('portfolio structure and navigation', () => {
       rules: { 'color-contrast': { enabled: false } },
     });
     expect(result.violations).toEqual([]);
+  });
+
+  it('recovers cleanly under React.StrictMode during landing motion without leaving inline blur or hidden heading', async () => {
+    vi.stubGlobal('matchMedia', vi.fn((query: string) => ({
+      matches: query.includes('prefers-reduced-motion'),
+      media: query,
+      onchange: null,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })));
+    const { usePortfolioMotion } = await import('../../../hooks/usePortfolioMotion');
+
+    function StrictMotionHarness() {
+      const rootRef = React.useRef<HTMLDivElement>(null);
+      const sliderRef = React.useRef<HTMLDivElement>(null);
+      usePortfolioMotion({ rootRef, sliderRef, activeIndex: 0, deckEnabled: true });
+      return (
+        <div ref={rootRef} className="blago-deck-container">
+          <div className="portfolio-load-curtain" />
+          <div ref={sliderRef} className="blago-deck-slider">
+            <section id="home" className="blago-slide is-active">
+              <div className="kb-hero">
+                <div className="kb-art" />
+                <div className="kb-hero-copy">
+                  <h1>Headline <i>effortless.</i></h1>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      );
+    }
+
+    const { container } = render(
+      <React.StrictMode>
+        <StrictMotionHarness />
+      </React.StrictMode>,
+    );
+    const heading = container.querySelector('h1');
+    expect(heading?.style.filter).toBe('');
+    vi.unstubAllGlobals();
   });
 });

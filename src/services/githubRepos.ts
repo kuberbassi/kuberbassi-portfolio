@@ -136,6 +136,12 @@ export function useGitHubProjects(enabled = true) {
   const [projectsList, setProjectsList] = useState<Project[]>([]);
   const [loading, setLoading] = useState<boolean>(enabled);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+
+  const retry = () => {
+    projectsRequest = null;
+    setAttempt((count) => count + 1);
+  };
 
   useEffect(() => {
     if (!enabled) return;
@@ -159,7 +165,7 @@ export function useGitHubProjects(enabled = true) {
     return () => {
       isMounted = false;
     };
-  }, [enabled]);
+  }, [enabled, attempt]);
 
-  return { projects: projectsList, loading, error };
+  return { projects: projectsList, loading, error, retry };
 }
