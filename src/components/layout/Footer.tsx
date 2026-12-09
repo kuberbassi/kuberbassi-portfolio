@@ -67,7 +67,7 @@ export function Footer() {
         </nav>
 
         <p className="footer-copyright">
-          © {new Date().getFullYear()} Kuber Bassi
+          © {new Date().getFullYear() <= 2025 ? '2025' : `2025-${String(new Date().getFullYear()).slice(-2)}`} Kuber Bassi
           <span>Designed &amp; engineered in India.</span>
         </p>
       </div>
