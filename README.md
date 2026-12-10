@@ -15,6 +15,20 @@ Personal website and portfolio of Kuber Bassi — software engineering, interact
 - **Live GitHub Showcase:** Synchronized project carousel backed by `/api/github-projects` with an expandable Markdown & Mermaid README drawer (`ProjectPanel`).
 - **Toolkit & Music:** Continuous technology marquee (`SkillObservatory`) and embedded Spotify track + streaming links.
 
+## Rendering and interaction
+
+The Three.js emblem uses instanced geometry; the terrain uses custom shaders and layered backgrounds. GSAP coordinates the desktop deck and transitions, while touch-sized layouts use native scrolling. Motion respects the reduced-motion preference.
+
+```mermaid
+flowchart LR
+    INPUT["Desktop navigation / touch scroll"] --> MOTION["GSAP and native scrolling"]
+    MOTION --> VIEW["Sections and Three.js visuals"]
+    GITHUB["GitHub API"] --> PROXY["Serverless project endpoint"]
+    PROXY --> GALLERY["Project gallery and README drawer"]
+```
+
+The serverless endpoint requests public GitHub repositories and caches successful responses. The gallery can open Markdown READMEs; Mermaid diagrams are rendered when present. API limits and network errors can affect live content. The `check` command below runs type, lint, accessibility/unit and production build checks.
+
 ## Stack
 
 - **Frontend:** React 19, TypeScript (strict), Tailwind CSS v4, Vite 7
