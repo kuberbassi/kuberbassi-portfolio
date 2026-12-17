@@ -110,7 +110,9 @@ function ProjectCard({ project, eager, onOpen }: {
         <p>{project.desc}</p>
 
         <div className="repo-gallery-card__tech">
-          {project.tech.slice(0, 3).map((tech) => <span key={tech}>{tech}</span>)}
+          {project.tech.slice(0, 3).map((tech) => (
+            <span key={tech} className={project.language === tech ? 'is-language' : undefined}>{tech}</span>
+          ))}
         </div>
 
         <div className="repo-gallery-card__actions">

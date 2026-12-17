@@ -80,10 +80,15 @@ export function formatGitHubProjects(rawData: GitHubRepoRaw[]): Project[] {
       const title = formatRepoTitle(repo.name);
       const desc = repo.description || 'Public GitHub software project engineered by Kuber Bassi.';
       const homepage = repo.homepage?.trim() || undefined;
-      const tech = [repo.language, ...(repo.topics ?? []).slice(0, 3)]
-        .filter((item): item is string => Boolean(item));
-
-      if (tech.length === 0) tech.push('TypeScript');
+      const seen = new Set<string>();
+      const tech = [repo.language, ...(repo.topics ?? [])]
+        .filter((item): item is string => {
+          if (!item?.trim()) return false;
+          const key = item.trim().toLowerCase();
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        }).slice(0, 4);
 
       return {
         title,
@@ -92,7 +97,7 @@ export function formatGitHubProjects(rawData: GitHubRepoRaw[]): Project[] {
         fullDescription: desc,
         overview: `Automated GitHub repository sync for ${title}.`,
         tech,
-        language: repo.language || 'TypeScript',
+        language: repo.language || undefined,
         stars: repo.stargazers_count,
         img: resolveRepoImage(repo.name),
         link: homepage,

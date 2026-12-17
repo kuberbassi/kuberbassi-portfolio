@@ -219,7 +219,7 @@ export function LogoThreeScene() {
         const nx = logoW > 0 ? (ox / (logoW / 2)) * 0.5 + 0.5 : 0.5;
         const ny = logoH > 0 ? (oy / (logoH / 2)) * 0.5 + 0.5 : 0.5;
         const grain = ((Math.sin(point.x * 19.7 + point.y * 31.3) * 0.5) + 0.5) * 0.08;
-        const introDelay = Math.max(0, Math.min(0.42, nx * 0.28 + (1 - ny) * 0.06 + grain));
+        const introDelay = Math.max(0, Math.min(0.34, nx * 0.22 + (1 - ny) * 0.05 + grain));
 
         // Direction for up/down shift on hover & entrance lock-in
         const upDownDirection = (i % 2 === 0 ? 1 : -1) * (0.8 + ((i * 7) % 5) * 0.2);
@@ -266,8 +266,8 @@ export function LogoThreeScene() {
     let animId = 0;
     let introStartMs: number | null = null;
     let introComplete = prefersReducedMotion;
-    const INTRO_BAR_DURATION = 0.56;
-    const INTRO_TOTAL_DURATION = 1.02;
+    const INTRO_BAR_DURATION = 0.48;
+    const INTRO_TOTAL_DURATION = 0.84;
 
     const startAnimation = () => {
       if (!animId && !document.hidden) {

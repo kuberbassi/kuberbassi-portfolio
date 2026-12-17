@@ -48,14 +48,22 @@ describe('GitHub project formatting', () => {
     expect(projects[0]).toMatchObject({ link: 'https://example.com', stat: 'LIVE' });
   });
 
-  it('provides safe fallback copy and technology', () => {
+  it('provides fallback copy without inventing a language', () => {
     const [project] = formatGitHubProjects([
       repository({ description: null, language: null, topics: undefined }),
     ]);
 
     expect(project.desc).toContain('Public GitHub software project');
-    expect(project.tech).toEqual(['TypeScript']);
+    expect(project.tech).toEqual([]);
+    expect(project.language).toBeUndefined();
     expect(project.year).toBe('2026');
+  });
+
+  it('deduplicates topics against the language before limiting tags', () => {
+    const [project] = formatGitHubProjects([
+      repository({ language: 'CSS', topics: ['css', 'html', 'portfolio', 'design'] }),
+    ]);
+    expect(project.tech).toEqual(['CSS', 'html', 'portfolio', 'design']);
   });
 
   it('rejects malformed API data before the UI uses it', () => {

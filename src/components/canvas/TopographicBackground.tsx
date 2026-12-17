@@ -76,12 +76,12 @@ export function TopographicBackground() {
       const mountLowerTerrain = () => {
         idleHandle = null;
         setWebglEnabled(true);
-        upperTimer = window.setTimeout(() => setUpperTerrainEnabled(true), 700);
+        upperTimer = window.setTimeout(() => setUpperTerrainEnabled(true), 350);
       };
       if (idleWindow.requestIdleCallback) {
-        idleHandle = idleWindow.requestIdleCallback(mountLowerTerrain, { timeout: 1200 });
+        idleHandle = idleWindow.requestIdleCallback(mountLowerTerrain, { timeout: 600 });
       } else {
-        fallbackTimer = window.setTimeout(mountLowerTerrain, 320);
+        fallbackTimer = window.setTimeout(mountLowerTerrain, 160);
       }
     };
 
