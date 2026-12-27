@@ -3,6 +3,7 @@ import type { Project } from '../types';
 import {
   deleteCachedPreview,
   getCachedPreview,
+  getLoadedPreviewManifest,
   getPreviewCacheKey,
   getPreviewCandidates,
   isLocalAsset,
@@ -29,23 +30,23 @@ export function ProjectPreviewImage({
   observerRootSelector?: string;
 }) {
   const cacheKey = getPreviewCacheKey(project);
-  const [manifest, setManifest] = useState<PreviewManifest | null>(null);
+  const [manifest, setManifest] = useState<PreviewManifest | null>(() => getLoadedPreviewManifest());
+  const manifestReady = manifest !== null;
   const candidates = getPreviewCandidates(project, undefined, manifest);
   const remembered = getCachedPreview(cacheKey);
   const rootRef = useRef<HTMLDivElement>(null);
   const retryTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    if (manifestReady) return;
     let active = true;
     loadPreviewManifest().then((loadedManifest) => {
-      if (active && loadedManifest[project.slug.toLowerCase()]) {
-        setManifest(loadedManifest);
-      }
+      if (active) setManifest(loadedManifest);
     });
     return () => {
       active = false;
     };
-  }, [project.slug]);
+  }, [manifestReady]);
 
   const [stateKey, setStateKey] = useState(cacheKey);
   const [activated, setActivated] = useState(
@@ -93,7 +94,7 @@ export function ProjectPreviewImage({
   const resolvedCandidate = isMshotsUrl(activeCandidate)
     ? withMshotsRetry(activeCandidate, mshotsRetry)
     : activeCandidate;
-  const visibleSrc = activated ? (remembered || resolvedCandidate) : '';
+  const visibleSrc = activated && manifestReady ? (remembered || resolvedCandidate) : '';
 
   const advanceCandidate = () => {
     if (candidateIndex + 1 < candidates.length) {

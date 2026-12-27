@@ -31,6 +31,7 @@ afterEach(() => {
   clearPreviewCache();
   setPreviewManifestForTests(null);
   vi.useRealTimers();
+  vi.unstubAllGlobals();
 });
 
 describe('projectPreview', () => {
@@ -93,6 +94,7 @@ describe('projectPreview', () => {
 
   it('advances from Microlink error to mShots, rejects small placeholders, retries, and falls back cleanly', () => {
     vi.useFakeTimers();
+    setPreviewManifestForTests({});
     const { container } = render(<ProjectPreviewImage project={baseProject} eager />);
     const img = screen.getByRole('img', { name: 'Demo App project preview' }) as HTMLImageElement;
 
@@ -129,6 +131,7 @@ describe('projectPreview', () => {
   });
 
   it('caches verified high-res previews and invalidates when updatedAt changes', () => {
+    setPreviewManifestForTests({});
     const firstRender = render(<ProjectPreviewImage project={baseProject} eager />);
     const firstImg = screen.getByRole('img', { name: 'Demo App project preview' }) as HTMLImageElement;
     fireEvent.error(firstImg); // move to mShots
@@ -149,5 +152,25 @@ describe('projectPreview', () => {
     const updatedImg = screen.getByRole('img', { name: 'Demo App project preview' }) as HTMLImageElement;
     expect(updatedImg.src).toContain('api.microlink.io');
     expect(updatedImg.src).toContain('v=20261228-02');
+  });
+
+  it('waits for manifest before picking fallback so /og-image.jpg never poisons the cache', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({
+      'kuberbassi-portfolio': {
+        url: '/previews/kuberbassi-portfolio.webp',
+        updatedAt: '2026-12-17T12:37:20Z',
+      },
+    }), { status: 200 })));
+
+    const portfolio: Project = {
+      ...baseProject,
+      slug: 'kuberbassi-portfolio',
+      link: 'https://www.kuberbassi.com',
+    };
+    render(<ProjectPreviewImage project={portfolio} eager />);
+
+    const img = await screen.findByRole('img', { name: 'Demo App project preview' }) as HTMLImageElement;
+    expect(img.src).toContain('/previews/kuberbassi-portfolio.webp');
+    expect(img.src).not.toContain('/og-image.jpg');
   });
 });

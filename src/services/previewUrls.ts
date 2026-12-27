@@ -21,6 +21,10 @@ const resolvedPreviewSources = new Map<string, CachedPreview>();
 let previewManifest: PreviewManifest | null = null;
 let previewManifestRequest: Promise<PreviewManifest> | null = null;
 
+export function getLoadedPreviewManifest(): PreviewManifest | null {
+  return previewManifest;
+}
+
 export function setPreviewManifestForTests(manifest: PreviewManifest | null) {
   previewManifest = manifest;
   previewManifestRequest = null;

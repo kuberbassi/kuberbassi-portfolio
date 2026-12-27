@@ -39,8 +39,8 @@ describe('ProjectPanel', () => {
 
     await waitFor(() => {
       expect(document.body.querySelector('.markdown-body')?.textContent).toContain('Fast in-browser tools.');
+      expect(document.body.querySelector('.project-panel__preview img')).toBeTruthy();
     });
-    expect(document.body.querySelector('.project-panel__preview img')).toBeTruthy();
 
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
     await waitFor(() => {
