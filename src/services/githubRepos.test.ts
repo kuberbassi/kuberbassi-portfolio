@@ -45,7 +45,11 @@ describe('GitHub project formatting', () => {
     ]);
 
     expect(projects.map(({ slug }) => slug)).toEqual(['live-project', 'source-only']);
-    expect(projects[0]).toMatchObject({ link: 'https://example.com', stat: 'LIVE' });
+    expect(projects[0]).toMatchObject({
+      link: 'https://example.com',
+      stat: 'LIVE',
+      updatedAt: '2026-08-28T00:00:00Z',
+    });
   });
 
   it('provides fallback copy without inventing a language', () => {

@@ -36,7 +36,53 @@ const LOGO_PATHS = [
   'public/assets/icons/KuberBassi.svg',
 ] as const;
 
-const resolvedLogos = new Map<string, string | null>();
+const resolvedLogos = new Map<string, Promise<string | null>>();
+
+function isOwnPortfolioLink(link?: string) {
+  if (!link) return false;
+  try {
+    const parsed = new URL(link);
+    const host = parsed.hostname.toLowerCase();
+    return (host === 'kuberbassi.com' || host === 'www.kuberbassi.com')
+      && (parsed.pathname === '/' || parsed.pathname === '');
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Resolves a project logo using a single cached GitHub tree request instead of
+ * probing 17 raw URLs via <img> tags (which floods DevTools with 404 errors).
+ */
+function resolveProjectLogo(repository: string | null, slug: string, link?: string): Promise<string | null> {
+  if (isOwnPortfolioLink(link)) return Promise.resolve('/favicon.svg');
+  const cacheKey = repository ?? slug;
+  const cached = resolvedLogos.get(cacheKey);
+  if (cached) return cached;
+
+  const request = (async () => {
+    if (!repository) return null;
+    try {
+      const response = await fetch(`https://api.github.com/repos/${repository}/git/trees/HEAD?recursive=1`, {
+        headers: { Accept: 'application/vnd.github+json' },
+        signal: AbortSignal.timeout(8_000),
+      });
+      if (!response.ok) return null;
+      const payload = await response.json() as { tree?: Array<{ path?: string }> };
+      const files = new Set((payload.tree ?? []).map((entry) => entry.path).filter((p): p is string => Boolean(p)));
+      const match = [...LOGO_PATHS, `extension/assets/${slug}.svg`].find((candidate) => files.has(candidate));
+      if (match) {
+        return `https://raw.githubusercontent.com/${repository}/HEAD/${match}`;
+      }
+    } catch {
+      /* ignore network/API errors and fall back to monogram */
+    }
+    return null;
+  })();
+
+  resolvedLogos.set(cacheKey, request);
+  return request;
+}
 const MERMAID_CDN_URLS = [
   'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs',
   'https://unpkg.com/mermaid@12/dist/mermaid.esm.min.mjs',
@@ -71,29 +117,22 @@ async function loadMermaid(): Promise<MermaidRuntime> {
   return mermaidLoader;
 }
 
-function logoCandidates(repository: string | null, slug: string, link?: string) {
-  const candidates = repository
-    ? [
-        ...LOGO_PATHS.map((path) => `https://raw.githubusercontent.com/${repository}/HEAD/${path}`),
-        `https://raw.githubusercontent.com/${repository}/HEAD/extension/assets/${slug}.svg`,
-      ]
-    : [];
-  if (link) {
-    try {
-      const { origin } = new URL(link);
-      candidates.push(`${origin}/favicon.svg`, `${origin}/favicon.png`, `${origin}/apple-touch-icon.png`);
-    } catch {
-      /* ignore invalid project links */
-    }
-  }
-  return candidates;
-}
-
 function ProjectLogo({ project, repository }: { project: Project; repository: string | null }) {
-  const [candidates] = useState(() => logoCandidates(repository, project.slug, project.link));
-  const cached = resolvedLogos.get(project.slug);
-  const [index, setIndex] = useState(0);
-  const src = cached === null ? undefined : cached ?? candidates[index];
+  const [src, setSrc] = useState<string | null>(() => (isOwnPortfolioLink(project.link) ? '/favicon.svg' : null));
+
+  useEffect(() => {
+    if (isOwnPortfolioLink(project.link)) {
+      setSrc('/favicon.svg');
+      return;
+    }
+    let cancelled = false;
+    resolveProjectLogo(repository, project.slug, project.link).then((url) => {
+      if (!cancelled) setSrc(url);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [project.link, project.slug, repository]);
 
   if (!src) {
     return <span className="project-panel__logo project-panel__logo--text" aria-hidden="true">{project.title.charAt(0)}</span>;
@@ -105,14 +144,7 @@ function ProjectLogo({ project, repository }: { project: Project; repository: st
       src={src}
       alt=""
       decoding="async"
-      onLoad={() => resolvedLogos.set(project.slug, src)}
-      onError={() => {
-        if (index + 1 < candidates.length) setIndex(index + 1);
-        else {
-          resolvedLogos.set(project.slug, null);
-          setIndex(candidates.length);
-        }
-      }}
+      onError={() => setSrc(null)}
     />
   );
 }

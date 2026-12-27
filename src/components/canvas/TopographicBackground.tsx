@@ -76,7 +76,7 @@ export function TopographicBackground() {
       const mountLowerTerrain = () => {
         idleHandle = null;
         setWebglEnabled(true);
-        upperTimer = window.setTimeout(() => setUpperTerrainEnabled(true), 350);
+        upperTimer = window.setTimeout(() => setUpperTerrainEnabled(true), 180);
       };
       if (idleWindow.requestIdleCallback) {
         idleHandle = idleWindow.requestIdleCallback(mountLowerTerrain, { timeout: 600 });
@@ -107,7 +107,7 @@ export function TopographicBackground() {
       setPaused(true);
       sectionTimer = window.setTimeout(
         () => setPaused(currentSectionRef.current === 2 || currentSectionRef.current === 3),
-        1750,
+        1100,
       );
     };
     const onScroll = () => {

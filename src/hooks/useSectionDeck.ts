@@ -141,14 +141,6 @@ export function useSectionDeck(sections: readonly DeckSection[]) {
       const target = event.target as HTMLElement | null;
       if (target?.closest('.project-orbit, .project-panel')) return;
 
-      const projectBox = target?.closest<HTMLElement>('.kb-projects');
-      if (projectBox) {
-        const { scrollTop, scrollHeight, clientHeight } = projectBox;
-        const atBoundary = (scrollTop === 0 && event.deltaY < 0)
-          || (Math.abs(scrollHeight - clientHeight - scrollTop) < 3 && event.deltaY > 0);
-        if (!atBoundary) return;
-      }
-
       event.preventDefault();
       if (isAnimatingRef.current) return;
       if (Math.sign(event.deltaY) !== Math.sign(wheelDeltaRef.current)) wheelDeltaRef.current = 0;
@@ -172,7 +164,7 @@ export function useSectionDeck(sections: readonly DeckSection[]) {
       if (target?.closest(EDITABLE_SELECTOR)) return;
 
       if (event.code === 'Space') {
-        if (target?.closest(INTERACTIVE_SPACE_SELECTOR) || target?.closest('.kb-projects, .carousel-region')) return;
+        if (target?.closest(INTERACTIVE_SPACE_SELECTOR) || target?.closest('.carousel-region')) return;
         event.preventDefault();
         goToSection(activeIndexRef.current + (event.shiftKey ? -1 : 1));
         return;

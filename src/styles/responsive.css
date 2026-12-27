@@ -39,7 +39,7 @@ iframe {
   }
 
   #root,
-  main {
+main {
     position: static;
     height: auto !important;
     min-height: 100%;
@@ -63,7 +63,7 @@ iframe {
   }
 
   .blago-slide,
-  .blago-slide:not(.is-active) {
+.blago-slide:not(.is-active) {
     width: 100%;
     height: auto;
     min-height: 100svh;
@@ -98,18 +98,18 @@ iframe {
   }
 
   .kb-art--faded:hover,
-  .repo-gallery-card:hover,
-  .kb-spotify-shell:hover,
-  .kb-music-platform:hover {
+.repo-gallery-card:hover,
+.kb-spotify-shell:hover,
+.kb-music-platform:hover {
     transform: none;
   }
 
   .kb-hero,
-  .kb-intro,
-  .kb-section,
-  .kb-music,
-  .kb-closing,
-  #contact .kb-closing-card {
+.kb-intro,
+.kb-section,
+.kb-music,
+.kb-closing,
+#contact .kb-closing-card {
     height: auto;
     min-height: 100svh;
     padding-right: max(22px, env(safe-area-inset-right));
@@ -128,7 +128,7 @@ iframe {
 /* Touch tablets: retain the spacious editorial scale without desktop deck
    clipping or three-column layouts that become cramped in portrait. */
 @media (min-width: 769px) and (max-width: 1180px),
-  (min-width: 769px) and (pointer: coarse) {
+(min-width: 769px) and (pointer: coarse) {
   .kb-hero,
   .kb-intro,
   .kb-section,
@@ -222,10 +222,10 @@ iframe {
   }
 
   .kb-hero,
-  .kb-intro,
-  .kb-section,
-  .kb-music,
-  #contact .kb-closing-card {
+.kb-intro,
+.kb-section,
+.kb-music,
+#contact .kb-closing-card {
     padding-top: calc(92px + env(safe-area-inset-top));
     padding-bottom: max(64px, env(safe-area-inset-bottom));
   }
@@ -312,9 +312,9 @@ iframe {
   }
 
   #about .kb-about-content > h2,
-  #toolkit .kb-toolkit-intro h2,
-  .kb-music-copy h2,
-  #contact .kb-contact-heading h2 {
+#toolkit .kb-toolkit-intro h2,
+.kb-music-copy h2,
+#contact .kb-contact-heading h2 {
     font-size: clamp(2.75rem, 13vw, 4.8rem);
     line-height: 0.96;
   }
@@ -367,7 +367,7 @@ iframe {
   }
 
   .kb-work-context,
-  .kb-work-intro {
+.kb-work-intro {
     max-width: 34rem;
   }
 
@@ -441,10 +441,6 @@ iframe {
     flex: 1 1 180px;
   }
 
-  #contact .kb-contact-details {
-    width: 100%;
-  }
-
   .footer-social-links {
     width: 100%;
     justify-content: center;
@@ -457,7 +453,7 @@ iframe {
   }
 
   .portfolio-brand,
-  .portfolio-brand img {
+.portfolio-brand img {
     width: 28px;
     min-width: 28px;
     height: 28px;
@@ -477,10 +473,10 @@ iframe {
   }
 
   .kb-hero,
-  .kb-intro,
-  .kb-section,
-  .kb-music,
-  #contact .kb-closing-card {
+.kb-intro,
+.kb-section,
+.kb-music,
+#contact .kb-closing-card {
     padding-right: max(18px, env(safe-area-inset-right));
     padding-left: max(18px, env(safe-area-inset-left));
   }
@@ -518,11 +514,11 @@ iframe {
   }
 
   .kb-hero-copy h1,
-  .kb-section-head h2,
-  #about .kb-about-content > h2,
-  #toolkit .kb-toolkit-intro h2,
-  .kb-music-copy h2,
-  #contact .kb-contact-heading h2 {
+.kb-section-head h2,
+#about .kb-about-content > h2,
+#toolkit .kb-toolkit-intro h2,
+.kb-music-copy h2,
+#contact .kb-contact-heading h2 {
     font-size: clamp(1.9rem, 9vw, 2.8rem);
   }
 }
@@ -551,16 +547,17 @@ iframe {
 
 @media (prefers-reduced-motion: reduce) {
   .blago-slide > *,
-  .repo-gallery-card,
-  .kb-music-platform,
-  .kb-spotify-shell {
+.repo-gallery-card,
+.kb-music-platform,
+.kb-spotify-shell {
     transition-duration: 0.2s !important;
   }
 }
 
 /* Authoritative touch layout. Desktop keeps the full-screen motion deck;
    phones and tablets use a compact, native-scrolling document. */
-@media (max-width: 1023px), (pointer: coarse) {
+@media (max-width: 1023px),
+(pointer: coarse) {
   html,
   body,
   #root,
@@ -703,9 +700,9 @@ iframe {
   }
 
   #about .kb-about-content > h2,
-  #toolkit .kb-toolkit-intro h2,
-  .kb-music-copy h2,
-  #contact .kb-contact-heading h2 {
+#toolkit .kb-toolkit-intro h2,
+.kb-music-copy h2,
+#contact .kb-contact-heading h2 {
     font-size: clamp(2.5rem, min(6.2vw, 7.2svh), 3.75rem) !important;
     line-height: 0.96;
     letter-spacing: -0.055em;
@@ -796,7 +793,7 @@ iframe {
   }
 
   #home .kb-meta .kb-location > span,
-  #home .kb-meta .kb-time-zone > span {
+#home .kb-meta .kb-time-zone > span {
     display: none;
   }
 
@@ -918,18 +915,18 @@ iframe {
   }
 
   .kb-hero,
-  .kb-intro,
-  .kb-section,
-  .kb-music,
-  #contact .kb-closing-card {
+.kb-intro,
+.kb-section,
+.kb-music,
+#contact .kb-closing-card {
     padding-right: max(18px, env(safe-area-inset-right));
     padding-left: max(18px, env(safe-area-inset-left));
   }
 
   .kb-intro,
-  .kb-section,
-  .kb-music,
-  #contact .kb-closing-card {
+.kb-section,
+.kb-music,
+#contact .kb-closing-card {
     padding-top: calc(92px + env(safe-area-inset-top));
     padding-bottom: max(44px, calc(32px + env(safe-area-inset-bottom)));
   }
@@ -1028,32 +1025,32 @@ iframe {
   }
 
   #home .kb-meta .kb-location > span,
-  #home .kb-meta .kb-time-zone > span {
+#home .kb-meta .kb-time-zone > span {
     display: none;
   }
 
   #about .kb-intro,
-  #toolkit .kb-toolkit-layout,
-  .kb-music,
-  #contact .kb-closing-card {
+#toolkit .kb-toolkit-layout,
+.kb-music,
+#contact .kb-closing-card {
     justify-content: flex-start;
     align-content: start;
   }
 
   #about .kb-about-content,
-  #toolkit .kb-toolkit-intro,
-  .kb-music-copy,
-  #contact .kb-contact-heading {
+#toolkit .kb-toolkit-intro,
+.kb-music-copy,
+#contact .kb-contact-heading {
     width: 100%;
     max-width: 38rem;
     margin-inline: auto;
   }
 
   #about .kb-about-content > h2,
-  #toolkit .kb-toolkit-intro h2,
-  .kb-section-head h2,
-  .kb-music-copy h2,
-  #contact .kb-contact-heading h2 {
+#toolkit .kb-toolkit-intro h2,
+.kb-section-head h2,
+.kb-music-copy h2,
+#contact .kb-contact-heading h2 {
     font-size: clamp(2.65rem, 12.2vw, 4.4rem);
     line-height: 0.96;
     letter-spacing: -0.055em;
@@ -1126,7 +1123,7 @@ iframe {
   }
 
   #toolkit .tech-wall__logo img,
-  #toolkit .tech-wall__logo > svg {
+#toolkit .tech-wall__logo > svg {
     width: clamp(34px, 8.2vw, 44px);
     height: clamp(34px, 8.2vw, 44px);
   }
@@ -1155,7 +1152,7 @@ iframe {
   }
 
   .kb-work-intro,
-  .kb-work-context {
+.kb-work-context {
     margin-inline: auto;
     text-align: center;
   }
@@ -1171,7 +1168,7 @@ iframe {
   }
 
   .kb-work-orgs > span,
-  .kb-work-orgs .kb-label {
+.kb-work-orgs .kb-label {
     text-align: center;
     margin-inline: auto;
   }
@@ -1180,16 +1177,6 @@ iframe {
     justify-content: center;
     align-items: center;
     margin-inline: auto;
-  }
-
-  .kb-work-cue {
-    margin-inline: auto !important;
-    text-align: center !important;
-    margin-top: 12px !important;
-    margin-bottom: 24px !important;
-    display: flex !important;
-    justify-content: center !important;
-    width: fit-content !important;
   }
 }
 
@@ -1296,7 +1283,7 @@ iframe {
   }
 
   .kb-spotify-shell,
-  .kb-spotify-embed {
+.kb-spotify-embed {
     height: 152px !important;
     min-height: 152px !important;
     width: 100%;
@@ -1314,8 +1301,8 @@ iframe {
   }
 
   .kb-music-platforms > *:nth-child(1),
-  .kb-music-platforms > *:nth-child(2),
-  .kb-music-platforms > *:nth-child(3) {
+.kb-music-platforms > *:nth-child(2),
+.kb-music-platforms > *:nth-child(3) {
     grid-column: span 2 !important;
   }
 
@@ -1390,9 +1377,9 @@ iframe {
   }
 
   .kb-music-platforms > *:nth-child(1),
-  .kb-music-platforms > *:nth-child(2),
-  .kb-music-platforms > *:nth-child(3),
-  .kb-music-platforms > *:nth-child(4) {
+.kb-music-platforms > *:nth-child(2),
+.kb-music-platforms > *:nth-child(3),
+.kb-music-platforms > *:nth-child(4) {
     grid-column: span 1 !important;
   }
 
@@ -1450,7 +1437,8 @@ iframe {
 }
 
 /* Keep vertical swipes native while leaving the logo canvas available for touch interactions. */
-@media (max-width: 1023px), (pointer: coarse) {
+@media (max-width: 1023px),
+(pointer: coarse) {
   .blago-deck-container,
   .blago-deck-slider,
   .blago-slide,
@@ -1583,7 +1571,7 @@ iframe {
   }
 
   #home .kb-meta .kb-location > span,
-  #home .kb-meta .kb-time-zone > span {
+#home .kb-meta .kb-time-zone > span {
     display: inline;
   }
 }

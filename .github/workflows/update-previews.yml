@@ -1,0 +1,48 @@
+name: Update Project Previews
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-previews
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    name: Capture live project screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install Playwright and Sharp (temporary)
+        run: npm install --no-save playwright sharp && npx playwright install chromium --with-deps
+
+      - name: Capture screenshots
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/capture-previews.mjs
+
+      - name: Commit updated previews
+        run: |
+          if [ -n "$(git status --porcelain public/previews)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/previews
+            git commit -m "chore: refresh project preview screenshots"
+            git push
+          else
+            echo "No preview changes."
+          fi

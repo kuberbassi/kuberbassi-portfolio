@@ -108,6 +108,7 @@ export function formatGitHubProjects(rawData: GitHubRepoRaw[]): Project[] {
         featured: repo.stargazers_count > 0 || index < 4,
         category: slug.includes('ai') || repo.language === 'Python' ? 'ai' : 'fullstack',
         year: new Date(repo.updated_at).getFullYear().toString(),
+        updatedAt: repo.updated_at,
       };
     });
 }

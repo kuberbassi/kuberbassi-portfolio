@@ -25,6 +25,7 @@ export interface Project {
   featured: boolean;
   category: 'fullstack' | 'ai' | 'systems' | 'tools' | 'open-source';
   year: string;
+  updatedAt?: string;
 }
 
 /* ── Music ─────────────────────────────────────────────────── */

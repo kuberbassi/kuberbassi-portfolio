@@ -181,13 +181,6 @@ body {
   -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
-.portfolio-page {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 4.5vw 9rem;
-  color: #ededed
-}
-
 .portfolio-nav-wrap {
   position: fixed;
   top: 18px;
@@ -508,9 +501,6 @@ body {
 }
 
 @media(max-width:700px) {
-  .portfolio-page {
-    padding: 0 18px 5rem
-  }
 
   .portfolio-nav-links {
     display: none
@@ -1239,11 +1229,11 @@ button::before,
 }
 
 :is(button:not(.section-indicator__item):not(.specular-button),
-  [role="button"]:not(.section-indicator__item):not(.specular-button),
-  .kb-lines-btn,
-  .work-copy a,
-  .text-link,
-  .round-scroll) {
+[role="button"]:not(.section-indicator__item):not(.specular-button),
+.kb-lines-btn,
+.work-copy a,
+.text-link,
+.round-scroll) {
   transition:
     color 180ms ease,
     background-color 180ms ease,
@@ -1253,11 +1243,11 @@ button::before,
 }
 
 :is(button,
-  [role="button"],
-  .kb-lines-btn,
-  .work-copy a,
-  .text-link,
-  .round-scroll):not(.section-indicator__item):not(.specular-button):hover {
+[role="button"],
+.kb-lines-btn,
+.work-copy a,
+.text-link,
+.round-scroll):not(.section-indicator__item):not(.specular-button):hover {
   border-color: rgba(226, 190, 134, 0.62);
   box-shadow:
     0 0 0 1px rgba(213, 178, 126, 0.12),
@@ -1266,7 +1256,11 @@ button::before,
   transform: translateY(-1px);
 }
 
-:is(a, button, [role="button"], input, textarea):not(.specular-button):not(.specular-surface):focus-visible {
+:is(a,
+button,
+[role="button"],
+input,
+textarea):not(.specular-button):not(.specular-surface):focus-visible {
   outline: 1px solid rgba(240, 207, 158, 0.9);
   outline-offset: 4px;
   box-shadow: 0 0 0 4px rgba(213, 178, 126, 0.12);
@@ -1430,12 +1424,12 @@ button::before,
 @media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
 
   html[data-custom-cursor='true'],
-  html[data-custom-cursor='true'] a,
-  html[data-custom-cursor='true'] button,
-  html[data-custom-cursor='true'] input,
-  html[data-custom-cursor='true'] textarea,
-  html[data-custom-cursor='true'] select,
-  html[data-custom-cursor='true'] [role='button'] {
+html[data-custom-cursor='true'] a,
+html[data-custom-cursor='true'] button,
+html[data-custom-cursor='true'] input,
+html[data-custom-cursor='true'] textarea,
+html[data-custom-cursor='true'] select,
+html[data-custom-cursor='true'] [role='button'] {
     cursor: none !important;
   }
 
@@ -1610,7 +1604,7 @@ button:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap):not
   }
 
   .portfolio-brand,
-  .portfolio-brand img {
+.portfolio-brand img {
     width: 27px;
     min-width: 27px;
     height: 27px;
@@ -1662,11 +1656,11 @@ button:not(.section-indicator__item):not(.specular-button):not(.kb-meta-tap):not
 @media (prefers-reduced-motion: reduce) {
 
   :is(button,
-    [role="button"],
-    .kb-lines-btn,
-    .work-copy a,
-    .text-link,
-    .round-scroll) {
+[role="button"],
+.kb-lines-btn,
+.work-copy a,
+.text-link,
+.round-scroll) {
     transition-duration: 0.01ms;
   }
 }
