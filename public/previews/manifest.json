@@ -1,1 +1,87 @@
-{}
+{
+  "first-portfolio": {
+    "url": "/previews/first-portfolio.webp",
+    "updatedAt": "2026-12-17T12:41:23Z",
+    "capturedAt": "2026-12-27T21:21:31.618Z"
+  },
+  "old-portfolio": {
+    "url": "/previews/old-portfolio.webp",
+    "updatedAt": "2026-12-17T12:41:21Z",
+    "capturedAt": "2026-12-27T21:21:36.566Z"
+  },
+  "modern-portfolio": {
+    "url": "/previews/modern-portfolio.webp",
+    "updatedAt": "2026-12-17T12:41:20Z",
+    "capturedAt": "2026-12-27T21:21:41.102Z"
+  },
+  "3d-book-codex": {
+    "url": "/previews/3d-book-codex.webp",
+    "updatedAt": "2026-12-17T12:41:15Z",
+    "capturedAt": "2026-12-27T21:21:45.931Z"
+  },
+  "inkscript": {
+    "url": "/previews/inkscript.webp",
+    "updatedAt": "2026-12-17T12:41:13Z",
+    "capturedAt": "2026-12-27T21:21:50.854Z"
+  },
+  "adhikar-ai": {
+    "url": "/previews/adhikar-ai.webp",
+    "updatedAt": "2026-12-17T12:41:10Z",
+    "capturedAt": "2026-12-27T21:21:55.567Z"
+  },
+  "semester": {
+    "url": "/previews/semester.webp",
+    "updatedAt": "2026-12-17T12:41:08Z",
+    "capturedAt": "2026-12-27T21:22:00.356Z"
+  },
+  "sonora": {
+    "url": "/previews/sonora.webp",
+    "updatedAt": "2026-12-17T12:41:06Z",
+    "capturedAt": "2026-12-27T21:22:05.329Z"
+  },
+  "savewave": {
+    "url": "/previews/savewave.webp",
+    "updatedAt": "2026-12-17T12:41:04Z",
+    "capturedAt": "2026-12-27T21:22:10.023Z"
+  },
+  "trackmark": {
+    "url": "/previews/trackmark.webp",
+    "updatedAt": "2026-12-17T12:41:03Z",
+    "capturedAt": "2026-12-27T21:22:14.943Z"
+  },
+  "compactor": {
+    "url": "/previews/compactor.webp",
+    "updatedAt": "2026-12-17T12:41:01Z",
+    "capturedAt": "2026-12-27T21:22:25.851Z"
+  },
+  "mimora": {
+    "url": "/previews/mimora.webp",
+    "updatedAt": "2026-12-17T12:41:00Z",
+    "capturedAt": "2026-12-27T21:22:30.950Z"
+  },
+  "featherrpc": {
+    "url": "/previews/featherrpc.webp",
+    "updatedAt": "2026-12-17T12:40:59Z",
+    "capturedAt": "2026-12-27T21:22:35.573Z"
+  },
+  "controlon": {
+    "url": "/previews/controlon.webp",
+    "updatedAt": "2026-12-17T12:40:58Z",
+    "capturedAt": "2026-12-27T21:22:40.513Z"
+  },
+  "phasemix": {
+    "url": "/previews/phasemix.webp",
+    "updatedAt": "2026-12-17T12:40:57Z",
+    "capturedAt": "2026-12-27T21:22:45.025Z"
+  },
+  "ferry": {
+    "url": "/previews/ferry.webp",
+    "updatedAt": "2026-12-17T12:40:56Z",
+    "capturedAt": "2026-12-27T21:22:50.253Z"
+  },
+  "sugandhmaya": {
+    "url": "/previews/sugandhmaya.webp",
+    "updatedAt": "2026-12-17T12:40:50Z",
+    "capturedAt": "2026-12-27T21:22:57.675Z"
+  }
+}
