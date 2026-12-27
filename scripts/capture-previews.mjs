@@ -5,19 +5,8 @@ const GITHUB_REPOS_URL = 'https://api.github.com/users/kuberbassi/repos?sort=upd
 const OUT_DIR = path.resolve('public/previews');
 const MANIFEST_PATH = path.join(OUT_DIR, 'manifest.json');
 const VIEWPORT = { width: 1280, height: 800 };
-const SETTLE_MS = 3500;
+const SETTLE_MS = 4500;
 const NAV_TIMEOUT_MS = 30_000;
-
-function isOwnPortfolioRoot(urlString) {
-  try {
-    const parsed = new URL(urlString);
-    const host = parsed.hostname.toLowerCase();
-    return (host === 'kuberbassi.com' || host === 'www.kuberbassi.com')
-      && (parsed.pathname === '/' || parsed.pathname === '');
-  } catch {
-    return false;
-  }
-}
 
 async function fetchLiveRepos() {
   const headers = {
@@ -39,8 +28,7 @@ async function fetchLiveRepos() {
     && !repo.archived
     && repo.name.toLowerCase() !== 'kuberbassi'
     && typeof repo.homepage === 'string'
-    && /^https?:\/\//i.test(repo.homepage.trim())
-    && !isOwnPortfolioRoot(repo.homepage.trim()),
+    && /^https?:\/\//i.test(repo.homepage.trim()),
   );
 }
 
@@ -64,7 +52,15 @@ async function main() {
   const repos = await fetchLiveRepos();
   const nextManifest = {};
   const keepFiles = new Set(['manifest.json']);
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({
+    headless: true,
+    args: [
+      '--use-gl=angle',
+      '--use-angle=swiftshader',
+      '--enable-unsafe-swiftshader',
+      '--ignore-gpu-blocklist',
+    ],
+  });
 
   try {
     const context = await browser.newContext({

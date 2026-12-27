@@ -131,15 +131,16 @@ export function getPreviewCandidates(
     return [project.img, fallback].filter((url, idx, list) => list.indexOf(url) === idx);
   }
   if (!project.link) return [fallback];
-  if (isOwnPortfolioUrl(project.link)) {
-    return ['/og-image.jpg', fallback];
-  }
   const versionKey = getPreviewVersionKey(project, now);
   const candidates: string[] = [];
   const manifestEntry = manifest?.[project.slug.toLowerCase()];
   if (manifestEntry?.url) {
     const manifestVersion = manifestEntry.updatedAt ?? manifestEntry.capturedAt ?? versionKey;
     candidates.push(`${manifestEntry.url}?v=${encodeURIComponent(manifestVersion)}`);
+  }
+  if (isOwnPortfolioUrl(project.link)) {
+    candidates.push('/og-image.jpg', fallback);
+    return candidates;
   }
   candidates.push(
     microlinkPreviewUrl(project.link, versionKey),

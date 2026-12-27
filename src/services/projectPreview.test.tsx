@@ -46,15 +46,24 @@ describe('projectPreview', () => {
     expect(getPreviewVersionKey(withoutTimestamp, new Date('2026-12-28T05:00:00Z'))).toBe('20261228');
   });
 
-  it('uses /og-image.jpg immediately for the portfolio itself', () => {
+  it('uses /og-image.jpg as fallback and prefers manifest capture for the portfolio itself', () => {
     const portfolio: Project = {
       ...baseProject,
       slug: 'kuberbassi-portfolio',
       link: 'https://www.kuberbassi.com',
     };
-    const candidates = getPreviewCandidates(portfolio);
-    expect(candidates[0]).toBe('/og-image.jpg');
-    expect(candidates[1]).toContain('opengraph.githubassets.com/1/kuberbassi/demo-app');
+    const withoutManifest = getPreviewCandidates(portfolio);
+    expect(withoutManifest[0]).toBe('/og-image.jpg');
+    expect(withoutManifest[1]).toContain('opengraph.githubassets.com/1/kuberbassi/demo-app');
+
+    const withManifest = getPreviewCandidates(portfolio, new Date('2026-12-28T00:00:00Z'), {
+      'kuberbassi-portfolio': {
+        url: '/previews/kuberbassi-portfolio.webp',
+        updatedAt: '2026-12-28T02:00:00Z',
+      },
+    });
+    expect(withManifest[0]).toBe('/previews/kuberbassi-portfolio.webp?v=2026-12-28T02%3A00%3A00Z');
+    expect(withManifest[1]).toBe('/og-image.jpg');
   });
 
   it('prioritizes pre-captured manifest screenshots ahead of external proxies', () => {
