@@ -1,5 +1,5 @@
 /* ──────────────────────────────────────────────────────────────
-   FONT.CSS — Font token declarations
+   FONT.CSS - Font token declarations
    NOTE: This file is no longer imported. Font variables are
    declared in globals.css and the font itself is self-hosted
    via @fontsource-variable/plus-jakarta-sans (imported in globals.css).

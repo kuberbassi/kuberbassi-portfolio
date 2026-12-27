@@ -7,7 +7,7 @@
 
 [![CI](https://github.com/kuberbassi/kuberbassi-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/kuberbassi/kuberbassi-portfolio/actions/workflows/ci.yml)
 
-Personal website and portfolio of Kuber Bassi — software engineering, interactive systems, creative tools, and original music.
+Personal website and portfolio of Kuber Bassi - software engineering, interactive systems, creative tools, and original music.
 
 ## Highlights
 

@@ -1169,7 +1169,7 @@ main {
   }
 }
 
-/* Two-column Work header for tablet (640px–768px) — saves vertical space for cards */
+/* Two-column Work header for tablet (640px–768px) - saves vertical space for cards */
 @media (min-width: 640px) and (max-width: 768px) {
   #work .kb-section {
     align-items: stretch;

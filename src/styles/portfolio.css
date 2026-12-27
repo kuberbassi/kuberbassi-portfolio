@@ -1,5 +1,5 @@
 /* ============================================================
-   PORTFOLIO.CSS — Viewport Optimized Editorial Portfolio System
+   PORTFOLIO.CSS - Viewport Optimized Editorial Portfolio System
    Exact blago.design Full-Screen Deck Slider System
    ============================================================ */
 
@@ -2114,7 +2114,7 @@
   padding-top: var(--deck-top-inset);
 }
 
-/* Toolkit — fixed identity column with a three-stage horizontal system */
+/* Toolkit - fixed identity column with a three-stage horizontal system */
 #toolkit .kb-toolkit-layout {
   display: grid;
   width: 100%;
@@ -2276,7 +2276,7 @@
   contain: layout paint style;
 }
 
-/* will-change only while the animation is pending — released automatically once is-visible is added. */
+/* will-change only while the animation is pending - released automatically once is-visible is added. */
 .blur-text--segmented:not(.is-visible) .blur-text__segment {
   will-change: filter, opacity, transform;
 }

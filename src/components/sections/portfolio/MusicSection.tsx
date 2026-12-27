@@ -58,7 +58,7 @@ export function MusicSection({ activeIndex, leavingIndex, deckEnabled }: {
         <div className="kb-music-copy"><p className="kb-label">Music</p><h2>Making space<br />for <i>sound.</i></h2></div>
         <div className="kb-music-listen">
           <BlurText
-            text="Original music, cinematic sound, and guitar — another way I build with intention."
+            text="Original music, cinematic sound, and guitar - another way I build with intention."
             animateBy="words" direction="bottom" delay={54} stepDuration={0.32} threshold={0.2}
             animationFrom={{ filter: 'blur(6px)', opacity: 0, y: 8 }}
             animationTo={[{ filter: 'blur(2px)', opacity: 0.55, y: 2 }, { filter: 'blur(0px)', opacity: 1, y: 0 }]}

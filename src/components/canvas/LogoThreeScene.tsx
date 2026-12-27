@@ -1,9 +1,9 @@
 /**
- * LogoThreeScene — Organic Varying-Thickness Vertical Line Engraving ASCII Logo.
+ * LogoThreeScene - Organic Varying-Thickness Vertical Line Engraving ASCII Logo.
  * 
  * Features:
  *  - Thicker vertical lines with organic, non-uniform thickness variation across the logo
- *  - Zero idle animation — static, crisp, elegant in normal state
+ *  - Zero idle animation - static, crisp, elegant in normal state
  *  - Interactive Hover Reaction: Nearby vertical lines shift dynamically UP and DOWN in opposing directions
  *  - Warm gold (#d5b27e), bronze (#a88d5e), and champagne (#f0eee9) theme
  *  - 100% transparent WebGL canvas with auto-fit camera

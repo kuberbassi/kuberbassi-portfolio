@@ -1,5 +1,5 @@
 /* ============================================================
-   VARIABLES.CSS — Design Token System
+   VARIABLES.CSS - Design Token System
    Single source of truth for all CSS custom properties.
    ============================================================ */
 
@@ -23,7 +23,7 @@
   --color-text-muted:     #78736c;
   --color-text-inverse:   #080807;
 
-  /* Accent — Warm Champagne Gold (from download.jpg reference) */
+  /* Accent - Warm Champagne Gold (from download.jpg reference) */
   --color-accent:        #d5b27e;
   --color-accent-light:  #e8d5b5;
   --color-accent-dark:   #b5935f;
@@ -54,7 +54,7 @@
   --text-5xl:  5.5rem;     /* 88px */
   --text-6xl:  7.5rem;     /* 120px */
 
-  /* ── Spacing — fixed scale ──────────────────────────────── */
+  /* ── Spacing - fixed scale ──────────────────────────────── */
 
   --space-1:  0.25rem;   /* 4px  */
   --space-2:  0.5rem;    /* 8px  */
@@ -70,17 +70,17 @@
   --space-24: 6rem;      /* 96px */
   --space-32: 8rem;      /* 128px */
 
-  /* ── Spacing — fluid (clamp-based, scales with viewport) ── */
+  /* ── Spacing - fluid (clamp-based, scales with viewport) ── */
 
-  /* Section vertical rhythm — premium 1:1.5:2.5 proportions */
+  /* Section vertical rhythm - premium 1:1.5:2.5 proportions */
   --section-sm:      clamp(3rem, 6vw, 5rem);       /* 48–80px  */
   --section-default: clamp(5rem, 9vw, 8rem);       /* 80–128px */
   --section-lg:      clamp(7rem, 12vw, 11rem);     /* 112–176px */
 
-  /* Container horizontal gutters — smooth, not jarring */
-  --gutter-mobile:  1.25rem;   /* 20px  — mobile  */
-  --gutter-tablet:  2.5rem;    /* 40px  — tablet  */
-  --gutter-desktop: 5rem;      /* 80px  — desktop */
+  /* Container horizontal gutters - smooth, not jarring */
+  --gutter-mobile:  1.25rem;   /* 20px  - mobile  */
+  --gutter-tablet:  2.5rem;    /* 40px  - tablet  */
+  --gutter-desktop: 5rem;      /* 80px  - desktop */
 
   /* Component spacing */
   --gap-xs:  clamp(0.5rem, 1vw, 0.75rem);
@@ -132,7 +132,7 @@
   --container-max:    1320px;
   --container-narrow: 720px;
 
-  /* Precise nav height — used for page offset + sticky calculations */
+  /* Precise nav height - used for page offset + sticky calculations */
   --nav-height: 68px;
 
   /* ── Z-index ────────────────────────────────────────────── */

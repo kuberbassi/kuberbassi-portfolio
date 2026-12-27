@@ -1,5 +1,5 @@
 /* ============================================================
-   GLOBALS.CSS — Root Styles & Entry Point
+   GLOBALS.CSS - Root Styles & Entry Point
    Imports all style modules. Sets global resets and base.
    ============================================================ */
 
@@ -828,7 +828,7 @@ hr {
   opacity: 0;
   transition: opacity 0.35s ease;
 
-  /* Organic repeating vertical lines — alternating thick/thin widths,
+  /* Organic repeating vertical lines - alternating thick/thin widths,
      warm gold + champagne palette matching hero logo */
   background-image:
     repeating-linear-gradient(to right,

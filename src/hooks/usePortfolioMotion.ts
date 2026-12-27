@@ -116,7 +116,7 @@ export function usePortfolioMotion({ rootRef, sliderRef, activeIndex, deckEnable
         sections.forEach((section) => {
           gsap.set(section, { autoAlpha: 1, clearProps: 'transform,opacity,visibility' });
           gsap.set(Array.from(section.children), { clearProps: 'transform,willChange' });
-          // Do NOT clear plan targets here — child components (e.g. BlurText) manage
+          // Do NOT clear plan targets here - child components (e.g. BlurText) manage
           // their own opacity/transform state via IntersectionObserver animations.
         });
 
@@ -272,7 +272,7 @@ export function usePortfolioMotion({ rootRef, sliderRef, activeIndex, deckEnable
         sections.forEach((section) => {
           gsap.set(section, { autoAlpha: 1, clearProps: 'transform,opacity,visibility' });
           gsap.set(Array.from(section.children), { clearProps: 'transform,willChange' });
-          // Do NOT clear plan targets here — child components (e.g. BlurText) manage
+          // Do NOT clear plan targets here - child components (e.g. BlurText) manage
           // their own opacity/transform state via IntersectionObserver animations.
         });
         return;

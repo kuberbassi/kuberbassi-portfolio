@@ -64,7 +64,7 @@ export function HeroSection({ activeIndex, leavingIndex, deckEnabled }: {
           )}
         </div>
         <div className="kb-meta">
-          {/* Location — desktop shows full text; mobile tap reveals tooltip */}
+          {/* Location - desktop shows full text; mobile tap reveals tooltip */}
           <button
             ref={locationRef}
             type="button"
@@ -77,7 +77,7 @@ export function HeroSection({ activeIndex, leavingIndex, deckEnabled }: {
             <span>New Delhi, India</span>
           </button>
           <span>Independent engineer &amp; product thinker</span>
-          {/* Timezone — desktop shows full text; mobile tap reveals tooltip */}
+          {/* Timezone - desktop shows full text; mobile tap reveals tooltip */}
           <button
             ref={timeRef}
             type="button"
@@ -90,7 +90,7 @@ export function HeroSection({ activeIndex, leavingIndex, deckEnabled }: {
           </button>
         </div>
 
-        {/* Tooltips — only visible on mobile/tablet */}
+        {/* Tooltips - only visible on mobile/tablet */}
         <NavTooltip open={openTooltip === 'location'} onClose={closeTooltip} anchorRef={locationRef}>
           <House aria-hidden="true" size={13} strokeWidth={1.7} />
           New Delhi, India

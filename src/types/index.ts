@@ -1,5 +1,5 @@
 /* ============================================================
-   TYPES — Centralized TypeScript interfaces
+   TYPES - Centralized TypeScript interfaces
    All shared types in one place. Never duplicate.
    ============================================================ */
 
