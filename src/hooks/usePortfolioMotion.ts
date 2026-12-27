@@ -1,9 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { emitPortfolioEvent, portfolioEvents } from '../utils/portfolioEvents';
-
-gsap.registerPlugin(ScrollTrigger);
 
 type MotionStep = {
   selector: string;

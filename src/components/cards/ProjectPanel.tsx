@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { ArrowUpRight, X } from 'lucide-react';
 import type { Project } from '../../types';
 import { ProjectPreviewImage } from '../../services/projectPreview';
+import { loadPreviewManifest } from '../../services/previewUrls';
 import { fetchReadme, parseRepository, renderReadme } from '../../services/readme';
 import { listenForPortfolioEvent, portfolioEvents } from '../../utils/portfolioEvents';
 import './ProjectPanel.css';
@@ -61,6 +62,9 @@ function resolveProjectLogo(repository: string | null, slug: string, link?: stri
   if (cached) return cached;
 
   const request = (async () => {
+    const manifest = await loadPreviewManifest();
+    const manifestLogo = manifest[slug.toLowerCase()]?.logo;
+    if (manifestLogo) return manifestLogo;
     if (!repository) return null;
     try {
       const response = await fetch(`https://api.github.com/repos/${repository}/git/trees/HEAD?recursive=1`, {

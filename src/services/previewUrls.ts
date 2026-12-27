@@ -11,6 +11,7 @@ interface CachedPreview {
 
 export interface PreviewManifestEntry {
   url: string;
+  logo?: string;
   updatedAt?: string;
   capturedAt?: string;
 }

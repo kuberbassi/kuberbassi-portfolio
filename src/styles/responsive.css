@@ -18,7 +18,6 @@ iframe {
 
 @media (max-width: 1023px), (pointer: coarse) {
   html {
-    scroll-behavior: auto !important;
     scroll-padding-top: calc(76px + env(safe-area-inset-top));
     height: auto !important;
     min-height: 100%;
@@ -404,11 +403,6 @@ main {
     height: 152px;
   }
 
-  .kb-music-platforms {
-    width: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .kb-music-platform {
     min-width: 0;
     min-height: 72px;
@@ -570,11 +564,6 @@ main {
     overflow-x: clip !important;
     overflow-y: visible !important;
     touch-action: pan-y pinch-zoom !important;
-  }
-
-  body {
-    overscroll-behavior-y: auto;
-    -webkit-overflow-scrolling: touch;
   }
 
   html {
@@ -1573,5 +1562,27 @@ main {
   #home .kb-meta .kb-location > span,
 #home .kb-meta .kb-time-zone > span {
     display: inline;
+  }
+}
+
+
+/* Short landscape phones: disable strict 100svh clipping so Music and Contact can scroll cleanly. */
+@media (max-height: 540px) and (max-width: 1023px) {
+  html {
+    scroll-snap-type: none !important;
+  }
+
+  .blago-slide,
+  .blago-slide:not(.is-active),
+  #home .kb-hero,
+  #about .kb-intro,
+  #toolkit .kb-toolkit-layout,
+  #work .kb-section,
+  .kb-music,
+  #contact .kb-closing-card {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 100svh !important;
+    overflow: visible !important;
   }
 }

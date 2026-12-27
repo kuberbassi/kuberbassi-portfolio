@@ -542,6 +542,12 @@
 
   .project-panel__actions a {
     flex: 1 1 0;
+    min-height: 42px;
+  }
+
+  .project-panel__close {
+    width: 42px;
+    min-height: 42px;
   }
 
   .project-panel__body {
