@@ -168,10 +168,13 @@ export function LightRays({
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     let frame = 0;
-    let isIntersecting = false;
+    let isIntersecting = true;
+    let contextLost = false;
     let gl: WebGLRenderingContext | null = null;
+    let canvasEl: HTMLCanvasElement | null = null;
     let program: WebGLProgram | null = null;
     let positionBuffer: WebGLBuffer | null = null;
+    let cleanupContextListeners: (() => void) | null = null;
 
     const mouse = { x: 0.5, y: 0.5 };
     const smoothMouse = { x: 0.5, y: 0.5 };
@@ -200,16 +203,23 @@ export function LightRays({
     let uNoiseAmount: WebGLUniformLocation | null = null;
     let uDistortion: WebGLUniformLocation | null = null;
 
-    const destroyWebGL = () => {
+    const pauseLoop = () => {
       if (frame) {
         cancelAnimationFrame(frame);
         frame = 0;
       }
+    };
+
+    const destroyWebGL = () => {
+      pauseLoop();
+      cleanupContextListeners?.();
+      cleanupContextListeners = null;
       if (gl) {
         if (positionBuffer) gl.deleteBuffer(positionBuffer);
         if (program) gl.deleteProgram(program);
         gl.getExtension('WEBGL_lose_context')?.loseContext();
         gl = null;
+        canvasEl = null;
         program = null;
         positionBuffer = null;
       }
@@ -226,16 +236,44 @@ export function LightRays({
     };
 
     const initWebGL = (): boolean => {
-      if (gl) return true;
+      if (gl && !contextLost) return true;
+      if (gl && contextLost) return false;
 
       const canvas = document.createElement('canvas');
       canvas.style.width = '100%';
       canvas.style.height = '100%';
       canvas.style.display = 'block';
 
+      const onContextLost = (event: Event) => {
+        event.preventDefault();
+        contextLost = true;
+        pauseLoop();
+      };
+      const onContextRestored = () => {
+        contextLost = false;
+        cleanupContextListeners?.();
+        cleanupContextListeners = null;
+        gl = null;
+        canvasEl = null;
+        program = null;
+        positionBuffer = null;
+        if (isIntersecting && !document.hidden) startLoop();
+      };
+      canvas.addEventListener('webglcontextlost', onContextLost);
+      canvas.addEventListener('webglcontextrestored', onContextRestored);
+      cleanupContextListeners = () => {
+        canvas.removeEventListener('webglcontextlost', onContextLost);
+        canvas.removeEventListener('webglcontextrestored', onContextRestored);
+      };
+
       const ctx = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
-      if (!ctx) return false;
+      if (!ctx) {
+        cleanupContextListeners();
+        cleanupContextListeners = null;
+        return false;
+      }
       gl = ctx;
+      canvasEl = canvas;
 
       const prg = createProgram(gl, vertexShader, fragmentShader);
       if (!prg) {
@@ -278,20 +316,24 @@ export function LightRays({
     };
 
     const resize = () => {
-      if (!gl || !container) return;
+      if (!gl || !canvasEl || !container || contextLost) return;
       const width = Math.max(container.clientWidth, window.innerWidth || 320);
       const height = Math.max(container.clientHeight, window.innerHeight || 480);
       if (width === 0 || height === 0) return;
-      const canvas = gl.canvas as HTMLCanvasElement;
-      canvas.width = width;
-      canvas.height = height;
-      gl.viewport(0, 0, width, height);
-      updateGeometryCache(width, height);
+      if (canvasEl.width !== width || canvasEl.height !== height) {
+        canvasEl.width = width;
+        canvasEl.height = height;
+        gl.viewport(0, 0, width, height);
+        updateGeometryCache(width, height);
+      }
       boundsCache = container.getBoundingClientRect();
+      if (isIntersecting && !document.hidden) {
+        drawFrame(performance.now());
+      }
     };
 
-    const render = (time: number) => {
-      if (!isIntersecting || document.hidden || !gl || !program) return;
+    const drawFrame = (time: number) => {
+      if (!gl || !program || contextLost) return;
 
       smoothMouse.x += (mouse.x - smoothMouse.x) * 0.06;
       smoothMouse.y += (mouse.y - smoothMouse.y) * 0.06;
@@ -317,30 +359,41 @@ export function LightRays({
       gl.uniform1f(uDistortion, distortion);
 
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+
+    const render = (time: number) => {
+      frame = 0;
+      if (!isIntersecting || document.hidden || !gl || !program || contextLost) return;
+      drawFrame(time);
       if (!reducedMotion.matches) {
         frame = window.requestAnimationFrame(render);
       }
     };
 
     const startLoop = () => {
-      if (frame || document.hidden || !isIntersecting) return;
-      if (initWebGL()) {
+      if (frame || document.hidden || !isIntersecting || contextLost) return;
+      if (!initWebGL()) return;
+      resize();
+      drawFrame(performance.now());
+      if (!reducedMotion.matches) {
         frame = window.requestAnimationFrame(render);
       }
     };
 
-    const stopLoop = () => {
-      destroyWebGL();
-    };
+    const visibilityObserver = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(([entry]) => {
+          isIntersecting = entry.isIntersecting;
+          if (isIntersecting) {
+            startLoop();
+          } else {
+            pauseLoop();
+          }
+        }, { threshold: 0.01, rootMargin: '160px 0px' })
+      : null;
 
-    const visibilityObserver = new IntersectionObserver(([entry]) => {
-      isIntersecting = entry.isIntersecting;
-      if (isIntersecting) {
-        startLoop();
-      } else {
-        stopLoop();
-      }
-    }, { threshold: 0.01, rootMargin: '120px 0px' });
+    const resizeObserver = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(resize)
+      : null;
 
     const handlePointer = (clientX: number, clientY: number) => {
       if (!isIntersecting) return;
@@ -363,13 +416,18 @@ export function LightRays({
 
     const visibilityChange = () => {
       if (document.hidden) {
-        stopLoop();
+        pauseLoop();
       } else if (isIntersecting) {
         startLoop();
       }
     };
 
-    visibilityObserver.observe(container);
+    if (visibilityObserver) {
+      visibilityObserver.observe(container);
+    } else {
+      startLoop();
+    }
+    resizeObserver?.observe(container);
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('orientationchange', resize, { passive: true });
     window.addEventListener('pointermove', pointerMove, { passive: true });
@@ -377,13 +435,14 @@ export function LightRays({
     document.addEventListener('visibilitychange', visibilityChange);
 
     return () => {
-      visibilityObserver.disconnect();
+      visibilityObserver?.disconnect();
+      resizeObserver?.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('orientationchange', resize);
       window.removeEventListener('pointermove', pointerMove);
       window.removeEventListener('touchmove', touchMove);
       document.removeEventListener('visibilitychange', visibilityChange);
-      stopLoop();
+      destroyWebGL();
     };
   }, [distortion, fadeDistance, followMouse, lightSpread, mouseInfluence, noiseAmount, rayLength, raysColor, raysOrigin, raysSpeed, saturation]);
 

@@ -55,7 +55,7 @@ export function HeroSection({ activeIndex, leavingIndex, deckEnabled }: {
   return (
     <PortfolioSlide id="home" index={0} activeIndex={activeIndex} deckEnabled={deckEnabled}>
       <div className="kb-hero" ref={heroWrapRef}>
-        {present && <LightRays className="kb-light" raysColor="#d5b27e" followMouse={deckEnabled} mouseInfluence={0.05} />}
+        <LightRays className="kb-light" raysColor="#d5b27e" followMouse={deckEnabled} mouseInfluence={0.05} />
         <div className="kb-art kb-art--faded">
           {present && (
             <Suspense fallback={<div className="kb-logo-placeholder" aria-hidden="true" />}>
