@@ -45,8 +45,21 @@ The portfolio's Work section fetches Kuber's public GitHub repositories and disp
 - Public repositories: https://github.com/kuberbassi?tab=repositories
 - Portfolio: https://www.kuberbassi.com/
 - Portfolio source: https://github.com/kuberbassi/kuberbassi-portfolio
-- YT Music Scrobbler source: https://github.com/kuberbassi/ytmusic-scrobbler
-- Adhikar AI source: https://github.com/kuberbassi/adhikar-ai
+- **Plico**: Notes. Todos. Clarity. Offline-first personal workspace for Windows and Android — https://plico.kuberbassi.com | https://github.com/kuberbassi/plico
+- **Semester**: Local-first academic workspace for Windows and Android — https://semester.kuberbassi.com/ | https://github.com/kuberbassi/semester
+- **Savewave**: Privacy-focused media & file downloader for Windows and Android — https://savewave.kuberbassi.com/ | https://github.com/kuberbassi/savewave
+- **Ferry**: Direct P2P file transfer with zero cloud storage — https://ferry.kuberbassi.com | https://github.com/kuberbassi/ferry
+- **Compactor**: Thoughtful tools to make files lighter, tidier, and ready to share — https://compactor.kuberbassi.com | https://github.com/kuberbassi/compactor
+- **ControlON**: Two phones, two PC gamepads — https://github.com/kuberbassi/controlon
+- **Mimora**: Local-first Windows GIF & reaction picker — https://github.com/kuberbassi/mimora
+- **FeatherRPC**: Ultra-lightweight Discord Rich Presence client in Rust — https://github.com/kuberbassi/FeatherRPC
+- **PhaseMiX**: Synced Windows audio across wired, Bluetooth, and laptop speakers — https://github.com/kuberbassi/PhaseMiX
+- **Trackmark**: Local-first Chrome extension scrobbling desktop YouTube Music to Last.fm (Rust/Wasm) — https://trackmark.kuberbassi.com/ | https://github.com/kuberbassi/trackmark
+- **CosmaNeX**: Interactive space science & astronomy education platform — https://cosmanex.com | https://github.com/kuberbassi/cosmanex
+- **IndiaOnRoaming**: Travel and roaming utility for international connectivity — https://indiaonroaming.com | https://github.com/kuberbassi/indiaonroaming
+- **Adhikar AI**: AI-powered platform for simplifying legal and government information — https://adhikar.ai.kuberbassi.com/ | https://github.com/kuberbassi/adhikar-ai
+- **InkScript**: Convert typed notes and Markdown into clean handwritten notebook sheets — https://inkscript.kuberbassi.com/ | https://github.com/kuberbassi/inkscript
+- **Sugandhmaya**: Static incense brand and product showcase (GitHub Pages) — https://kuberbassi.github.io/sugandhmaya/ | https://github.com/kuberbassi/sugandhmaya
 
 ## Music & Discography (KUβER βΔSSI)
 
