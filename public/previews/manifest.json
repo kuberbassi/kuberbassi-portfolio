@@ -1,4 +1,55 @@
 {
+  "phasemix": {
+    "url": "/previews/phasemix.webp",
+    "logo": "https://raw.githubusercontent.com/kuberbassi/PhaseMiX/HEAD/frontend/public/favicon.svg",
+    "updatedAt": "2026-12-29T14:04:36Z",
+    "capturedAt": "2026-12-29T16:32:56.829Z"
+  },
+  "featherrpc": {
+    "url": "/previews/featherrpc.webp",
+    "logo": "https://raw.githubusercontent.com/kuberbassi/FeatherRPC/HEAD/assets/logo.svg",
+    "updatedAt": "2026-12-29T14:04:35Z",
+    "capturedAt": "2026-12-29T16:33:04.555Z"
+  },
+  "controlon": {
+    "url": "/previews/controlon.webp",
+    "logo": "https://raw.githubusercontent.com/kuberbassi/controlon/HEAD/site/logo.svg",
+    "updatedAt": "2026-12-29T14:04:34Z",
+    "capturedAt": "2026-12-29T16:33:11.296Z"
+  },
+  "mimora": {
+    "url": "/previews/mimora.webp",
+    "updatedAt": "2026-12-29T14:04:32Z",
+    "capturedAt": "2026-12-29T16:33:18.683Z"
+  },
+  "inkscript": {
+    "url": "/previews/inkscript.webp",
+    "logo": "https://raw.githubusercontent.com/kuberbassi/inkscript/HEAD/public/favicon.svg",
+    "updatedAt": "2026-12-29T13:47:00Z",
+    "capturedAt": "2026-12-29T16:33:26.028Z"
+  },
+  "plico": {
+    "url": "/previews/plico.webp",
+    "updatedAt": "2026-12-29T13:04:40Z",
+    "capturedAt": "2026-12-29T16:33:34.676Z"
+  },
+  "savewave": {
+    "url": "/previews/savewave.webp",
+    "logo": "https://raw.githubusercontent.com/kuberbassi/savewave/HEAD/public/favicon-dark.png",
+    "updatedAt": "2026-12-28T23:04:14Z",
+    "capturedAt": "2026-12-29T16:33:43.356Z"
+  },
+  "semester": {
+    "url": "/previews/semester.webp",
+    "logo": "https://raw.githubusercontent.com/kuberbassi/semester/HEAD/frontend/public/favicon-64.png",
+    "updatedAt": "2026-12-28T20:24:33Z",
+    "capturedAt": "2026-12-29T16:33:52.222Z"
+  },
+  "sugandhmaya": {
+    "url": "/previews/sugandhmaya.webp",
+    "updatedAt": "2026-12-28T20:24:31Z",
+    "capturedAt": "2026-12-29T16:33:59.888Z"
+  },
   "first-portfolio": {
     "url": "/previews/first-portfolio.webp",
     "updatedAt": "2026-12-17T12:41:23Z",
@@ -20,33 +71,15 @@
     "capturedAt": "2026-12-27T21:21:45.931Z",
     "logo": "https://raw.githubusercontent.com/kuberbassi/3d-book-codex/HEAD/public/favicon.svg"
   },
-  "inkscript": {
-    "url": "/previews/inkscript.webp",
-    "updatedAt": "2026-12-17T12:41:13Z",
-    "capturedAt": "2026-12-27T21:21:50.854Z",
-    "logo": "https://raw.githubusercontent.com/kuberbassi/inkscript/HEAD/public/favicon.svg"
-  },
   "adhikar-ai": {
     "url": "/previews/adhikar-ai.webp",
     "updatedAt": "2026-12-17T12:41:10Z",
     "capturedAt": "2026-12-27T21:21:55.567Z"
   },
-  "semester": {
-    "url": "/previews/semester.webp",
-    "updatedAt": "2026-12-17T12:41:08Z",
-    "capturedAt": "2026-12-27T21:22:00.356Z",
-    "logo": "https://raw.githubusercontent.com/kuberbassi/semester/HEAD/frontend/public/favicon-64.png"
-  },
   "sonora": {
     "url": "/previews/sonora.webp",
     "updatedAt": "2026-12-17T12:41:06Z",
     "capturedAt": "2026-12-27T21:22:05.329Z"
-  },
-  "savewave": {
-    "url": "/previews/savewave.webp",
-    "updatedAt": "2026-12-17T12:41:04Z",
-    "capturedAt": "2026-12-27T21:22:10.023Z",
-    "logo": "https://raw.githubusercontent.com/kuberbassi/savewave/HEAD/public/favicon-dark.png"
   },
   "trackmark": {
     "url": "/previews/trackmark.webp",
@@ -60,39 +93,11 @@
     "capturedAt": "2026-12-27T21:22:25.851Z",
     "logo": "https://raw.githubusercontent.com/kuberbassi/compactor/HEAD/public/logo.svg"
   },
-  "mimora": {
-    "url": "/previews/mimora.webp",
-    "updatedAt": "2026-12-17T12:41:00Z",
-    "capturedAt": "2026-12-27T21:22:30.950Z"
-  },
-  "featherrpc": {
-    "url": "/previews/featherrpc.webp",
-    "updatedAt": "2026-12-17T12:40:59Z",
-    "capturedAt": "2026-12-27T21:22:35.573Z",
-    "logo": "https://raw.githubusercontent.com/kuberbassi/FeatherRPC/HEAD/assets/logo.svg"
-  },
-  "controlon": {
-    "url": "/previews/controlon.webp",
-    "updatedAt": "2026-12-17T12:40:58Z",
-    "capturedAt": "2026-12-27T21:22:40.513Z",
-    "logo": "https://raw.githubusercontent.com/kuberbassi/controlon/HEAD/site/logo.svg"
-  },
-  "phasemix": {
-    "url": "/previews/phasemix.webp",
-    "updatedAt": "2026-12-17T12:40:57Z",
-    "capturedAt": "2026-12-27T21:22:45.025Z",
-    "logo": "https://raw.githubusercontent.com/kuberbassi/PhaseMiX/HEAD/frontend/public/favicon.svg"
-  },
   "ferry": {
     "url": "/previews/ferry.webp",
     "updatedAt": "2026-12-17T12:40:56Z",
     "capturedAt": "2026-12-27T21:22:50.253Z",
     "logo": "https://raw.githubusercontent.com/kuberbassi/ferry/HEAD/web/public/favicon.svg"
-  },
-  "sugandhmaya": {
-    "url": "/previews/sugandhmaya.webp",
-    "updatedAt": "2026-12-17T12:40:50Z",
-    "capturedAt": "2026-12-27T21:22:57.675Z"
   },
   "kuberbassi-portfolio": {
     "url": "/previews/kuberbassi-portfolio.webp",
