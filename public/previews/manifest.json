@@ -1,4 +1,10 @@
 {
+  "savewave": {
+    "url": "/previews/savewave.webp",
+    "logo": "https://raw.githubusercontent.com/kuberbassi/savewave/HEAD/public/favicon-dark.png",
+    "updatedAt": "2026-12-30T19:05:45Z",
+    "capturedAt": "2026-12-31T13:20:03.878Z"
+  },
   "phasemix": {
     "url": "/previews/phasemix.webp",
     "logo": "https://raw.githubusercontent.com/kuberbassi/PhaseMiX/HEAD/frontend/public/favicon.svg",
@@ -32,12 +38,6 @@
     "url": "/previews/plico.webp",
     "updatedAt": "2026-12-29T13:04:40Z",
     "capturedAt": "2026-12-29T16:33:34.676Z"
-  },
-  "savewave": {
-    "url": "/previews/savewave.webp",
-    "logo": "https://raw.githubusercontent.com/kuberbassi/savewave/HEAD/public/favicon-dark.png",
-    "updatedAt": "2026-12-28T23:04:14Z",
-    "capturedAt": "2026-12-29T16:33:43.356Z"
   },
   "semester": {
     "url": "/previews/semester.webp",
