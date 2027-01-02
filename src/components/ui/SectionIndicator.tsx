@@ -31,6 +31,7 @@ export function SectionIndicator({ sections, activeIndex = 0, onSelectSection }:
             key={section.id}
             className={`section-indicator__item ${i === activeIndex ? 'is-active' : ''}`}
             onClick={() => handleClick(section.id, i)}
+            data-haptic="snap"
             aria-label={`Go to ${section.label}`}
             aria-current={i === activeIndex ? 'page' : undefined}
           >

@@ -1,7 +1,10 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
+import { installGlobalTouchHaptics } from './utils/haptics';
 import './styles/globals.css';
+
+installGlobalTouchHaptics();
 
 // Section navigation uses URL hashes; don't restore a stale section/scroll on reload.
 const navigationEntry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
